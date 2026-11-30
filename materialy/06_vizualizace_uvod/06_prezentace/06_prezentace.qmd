@@ -1274,4 +1274,31 @@ legend(
   title = "Species")
 ```
 
+------------------------------------------------------------------------
+
 ### Určení hodnot osy y v barplotu
+
+Funkce `geom_bar` nám automaticky určuje osu y, a to pomocí součtu četnosti jednotlivých kategorií. **Co když si osu y chceme ale určit sami?**
+
+Dosáhnout toho můžeme dvěma způsoby.
+
+**1.  Argument `stat = "identity"` v `geom_bar`**
+
+Funkce `geom_bar` automaticky osu y počítá sama - implicitním nastavením je `stat = count` aneb "spočítej mi výskyty".
+
+**Použitím argumentu 
+`stat = "identity"` jí ovšem řeknete, ať sama nic nepočítá** a místo toho využije y definované v `aes` sekci `ggplot` funkce.
+
+
+**2.  Funkce `geom_col`**
+
+Celému problému s nastavováním argumentů se jednoduše vyhneme použitím funkce `geom_col`, která **má implicitně nastavený argument `stat = "identity"`** a umožňuje tak definici osy y.
+
+
+::: callout-note
+## `geom_bar` je pořád užitéčné znát
+
+Většina barplotů, které se vytváří, pracují s četností. Pokud byste pracovali pouze s `geom_col`, **museli byste si pokaždé hodnoty osy y počítat zvlášť**.
+
+`geom_bar` se proto hodí znát jako jednoduchou funkci, která výpočet četnosti provede automaticky za nás.
+:::
