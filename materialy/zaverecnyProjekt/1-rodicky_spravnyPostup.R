@@ -15,21 +15,13 @@ data %>%
   count(rok_porodu)
 
 #2
-levels(data$delka_hospitalizace)
-
 hosp <- data %>%
   filter(zpusob_porodu == 2,
          !is.na(delka_hospitalizace)) %>%
-  count(delka_hospitalizace); hosp
-
-str(hosp)
-hosp$delka_hospitalizace <- as.numeric(as.character(hosp$delka_hospitalizace))
-rep(hosp$delka_hospitalizace, hosp$n) %>% median() #5
+  pull(delka_hospitalizace) %>%
+  median(); hosp
 
 #3
-levels(data$vzdelani)
-levels(data$rodinny_stav)
-
 data %>%
   filter(vzdelani != 0,
          rodinny_stav %in% 1:4) %>%
@@ -37,8 +29,6 @@ data %>%
   slice_max(order_by = n) #vz 3 rs2
 
 #4
-levels(data$rok_porodu)
-
 data %>%
   count(rok_porodu) %>%
   summarise(rozdil = max(n) - min(n)) #41412

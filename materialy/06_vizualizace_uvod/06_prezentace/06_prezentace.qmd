@@ -1273,3 +1273,5 @@ legend(
   pch = 19,
   title = "Species")
 ```
+
+### Určení hodnot osy y v barplotu
