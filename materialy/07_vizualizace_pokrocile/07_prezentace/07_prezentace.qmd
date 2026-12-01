@@ -22,11 +22,10 @@ execute:
 ::: incremental
 - opakování z minulé hodiny
 - kontrola domácího úkolu
-- kdy a proč vizualizace
-- typy dat
-- vizualizace v R
-- vizualizace v `ggplot2`
-- kde hledat
+- boxplot
+- violin grafy
+- denseploty
+- heatmapy
 :::
 
 ------------------------------------------------------------------------
@@ -85,7 +84,7 @@ library(ggplot2)
 :::
 
 ::: fragment
-3.  To je nová funkce, co když chceme použít `geom_bar`?
+3.  To je nová funkce z typů na doma, co když chceme použít `geom_bar`?
     ```{r}
     ggplot(meanWeightSexPrch,
        aes(x = prch.N,
@@ -137,7 +136,7 @@ library(ggplot2)
 
 ------------------------------------------------------------------------
 
-## K čemu slouží vizualizace
+## Co je to boxplot a co nám může ukázat?
 
 ::: incremental
 1.  Předávání informací o datech
@@ -167,28 +166,13 @@ plot(iris$Sepal.Length,
 
 ------------------------------------------------------------------------
 
-### Proč je potřeba znát s jakými daty pracujeme?
+### Nemůžeme k zobrazení rozptylu jednoduše použít histogram?
 
-Načtěme si dataset, který si chceme vizualizovat.
-
-V tomto případě pracujeme s datasetem `newborns`, který v sobě zahrnuje informace o skupině novorozenců; jejich pohlaví (`sex.C`), váhu v gramech (`weight.C`), počet starších sourozenců (`prch.N`) a úroveň vzdělání jejich matky při porodu (`edu.M`).
-
-S datasetem budeme pracovat dále během procvičení a samostatných cvičení - **je důležité, abyste si následující kód nahráli do R**.
-
-```{r}
-dataNewborns <- read.delim("newborns.txt")
-str(dataNewborns)
-sum(is.na(dataNewborns)) #mame nejake chybejici hodnoty?
-dataNewborns <- na.omit(dataNewborns)
-
-dataNewborns$sex.C <- as.factor(dataNewborns$sex.C)
-dataNewborns$edu.M <- factor(dataNewborns$edu.M,
-                             labels = c("ZS", "SS", "SSm", "VS"))
-#copak znamena tato funkce a argument labels?
-str(dataNewborns)
-```
+Ano, pokud chceme vidět trendy a směry rozptylu, nedá nám ale kokrétní hodnoty jako medián
 
 ------------------------------------------------------------------------
+
+### Boxplot vs histogram
 
 Vytvoříme graf, který nám ukáže **váha novorozenců podle počtu starších sourozenců**.
 
@@ -203,6 +187,12 @@ plot(
 
 ------------------------------------------------------------------------
 
+## Denseplot
+
+------------------------------------------------------------------------
+
+### Denseplot navrch histogramu
+
 **No... to nevypadá úplně nejlíp. Opravdu bychom měli používat bodový graf?**
 
 ::: callout-important
@@ -215,9 +205,9 @@ Není možné používat grafy náhodně - **specifické typy grafů jsou určen
 
 ------------------------------------------------------------------------
 
-## Typy dat
+### ...ale nejsou denseploty ukazately hustoty?
 
-### Kategoriální (kvalitativní) data
+Scatterplot aka geom_point s geom_density_2d
 
 > Data, která vyjadřují určitou vlastnost nebo charakteristiku; jinými slovy data, která lze rozdělit do kategorií.
 
