@@ -3547,6 +3547,31 @@ Frequency = 1
 </div>
 </div>
 </div>
+</section>
+<section class="slide level2">
+
+<h3 id="určení-hodnot-osy-y-v-barplotu">Určení hodnot osy y v barplotu</h3>
+<p>Funkce <code>geom_bar</code> nám automaticky určuje osu y, a to pomocí součtu četnosti jednotlivých kategorií. <strong>Co když si osu y chceme ale určit sami?</strong></p>
+<p>Dosáhnout toho můžeme dvěma způsoby.</p>
+<p><strong>1. Argument <code>stat = &quot;identity&quot;</code> v <code>geom_bar</code></strong></p>
+<p>Funkce <code>geom_bar</code> automaticky osu y počítá sama - implicitním nastavením je <code>stat = count</code> aneb “spočítej mi výskyty”.</p>
+<p><strong>Použitím argumentu <code>stat = &quot;identity&quot;</code> jí ovšem řeknete, ať sama nic nepočítá</strong> a místo toho využije y definované v <code>aes</code> sekci <code>ggplot</code> funkce.</p>
+<p><strong>2. Funkce <code>geom_col</code></strong></p>
+<p>Celému problému s nastavováním argumentů se jednoduše vyhneme použitím funkce <code>geom_col</code>, která <strong>má implicitně nastavený argument <code>stat = &quot;identity&quot;</code></strong> a umožňuje tak definici osy y.</p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong><code>geom_bar</code> je pořád užitéčné znát</strong></p>
+</div>
+<div class="callout-content">
+<p>Většina barplotů, které se vytváří, pracují s četností. Pokud byste pracovali pouze s <code>geom_col</code>, <strong>museli byste si pokaždé hodnoty osy y počítat zvlášť</strong>.</p>
+<p><code>geom_bar</code> se proto hodí znát jako jednoduchou funkci, která výpočet četnosti provede automaticky za nás.</p>
+</div>
+</div>
+</div>
 
 </section>
 
