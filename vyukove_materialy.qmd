@@ -96,3 +96,10 @@ materiálů) či po jejím průběhu (shrutí a doporučení).
 - Materiály k hodině
   - stažený a jasně uložený soubor:
     - [newborns.txt](https://luc-hoskova.github.io/introR_CUNI/materialy/06_vizualizace_uvod/06_prezentace/newborns.txt)
+    
+## 7. Pokročilá vizualizace dat (08.12.2026)
+- [Prezentace](https://luc-hoskova.github.io/introR_CUNI/materialy/07_vizualizace_pokrocile/07_prezentace/07_prezentace.html)
+- Materiály k hodině
+  - stažený a jasně uložený soubor:
+    - [znalostJazyka.xlsx](https://luc-hoskova.github.io/introR_CUNI/materialy/07_vizualizace_pokrocile/07_prezentace/znalostJazyka.xlsx)
+    - [butyrobetaine.txt](https://luc-hoskova.github.io/introR_CUNI/materialy/07_vizualizace_pokrocile/07_prezentace/butyrobetaine.txt)

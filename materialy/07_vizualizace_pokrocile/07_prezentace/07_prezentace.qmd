@@ -1,5 +1,5 @@
 ---
-title: "Základy vizualizace dat a práce s grafy v R"
+title: "Pokročilá vizualizace dat"
 subtitle: "Zpracovávání výzkumných dat pomocí jazyka R"
 title-slide-attributes:
   data-background-color: rgb(233, 84, 32)
@@ -26,7 +26,7 @@ execute:
 - boxplot
 - denseploty
 - violin grafy
-- heatmapy
+- vyzkoušení si veškerého učiva z minula do jednoho úkolu
 :::
 
 ------------------------------------------------------------------------
@@ -142,7 +142,9 @@ library(ggplot2)
 
 Co vám dalo největší problém při zpracovávání dat?
 
-Byly dodaná data nějak zvláštní? Změnili byste na nich něco?
+Byla dodaná data nějak zvláštní? Změnili byste na nich něco? Co to znamená pro vaši budoucí práci s cizými daty?
+
+Co jste si z práce na závěrečném projektu odnesli pro budoucí vytváření vašich vlastních datasetů?
 
 ------------------------------------------------------------------------
 
@@ -164,16 +166,15 @@ Dejme tomu, že si chceme vizualizovat hodnoty ceny damantů (`price`) z dataset
 
 ```{r}
 library(ggplot2)
-ggplot(diamonds,
-       aes(x = clarity,
-           y = price,
-           fill = cut)) + #dle ceho dale rozdelime hodnoty na x
+ggplot(diamonds, aes(x = clarity, y = price, fill = cut)) +
   geom_boxplot()
 ```
 
 ------------------------------------------------------------------------
 
 ### Výhody a nevýhody boxplotu
+
+Boxplot ovšem není jakýsi zázračný graf - má svoje výhody i nevýhody.
 
 | výhody | nevýhody |
 |------------------------------------|------------------------------------|
@@ -218,13 +219,13 @@ ggplot(airquality, aes(x = Ozone)) +
 
 | Situace | Histogram | Boxplot |
 |------------------------|------------------------|------------------------|
-| Chci vidět **tvar rozdělení dat** | ✅ Ano | ❌ Ne |
-| Chci zjistit, zda jsou data **splňují normalitu** | ✅ Ano | ⚠️ Jen orientačně |
-| Chci vidět **šikmost rozdělení** | ✅ Ano | ⚠️ Částečně |
-| Chci zobrazit **medián** | ❌ Ne | ✅ Ano |
-| Chci zobrazit **kvartily a IQR** | ❌ Ne | ✅ Ano |
-| Chci rychle najít **odlehlé hodnoty (outliers)** | ⚠️ Obtížně | ✅ Ano |
-| Chci porovnat **více skupin mezi sebou** | ⚠️ Méně přehledné | ✅ Ideální |
+| Chci vidět **tvar rozdělení dat** | ✔️Ano | ❌ Ne |
+| Chci zjistit, zda jsou data **splňují normalitu** | ✔️Ano | ⚠️ Jen orientačně |
+| Chci vidět **šikmost rozdělení** | ✔️Ano | ⚠️ Částečně |
+| Chci zobrazit **medián** | ❌ Ne | ✔️ Ano |
+| Chci zobrazit **kvartily a IQR** | ❌ Ne | ✔️ Ano |
+| Chci rychle najít **odlehlé hodnoty (outliers)** | ⚠️ Obtížně | ✔️ Ano |
+| Chci porovnat **více skupin mezi sebou** | ⚠️ Méně přehledné | ✔️ Ideální |
 
 ------------------------------------------------------------------------
 
@@ -233,22 +234,19 @@ ggplot(airquality, aes(x = Ozone)) +
 Boxplot nám umožňuje zobrazovat nejenom odlehlé hodnoty, ale i **samostatná měření**.
 
 ```{r}
-#| code-line-numbers: "4-6"
 #jakekoliv body vyzaduji definici jak x tak y
 ggplot(airquality, aes(x = "Ozone measurements", y = Ozone)) +
   geom_boxplot(outliers = FALSE) + #nechceme duplikovat zobrazeni odlehlych hodnot
-  geom_jitter(width = 0.1, #jaky je jejich rozptyl
-              alpha = 0.5,
-              color = "red")
+  geom_jitter(width = 0.1) #jaky je jejich rozptyl
 ```
 
 ------------------------------------------------------------------------
 
-### Zářez
+### Procvičení - boxplot
 
-Jedna z hodnot, kterou nám boxplot ukazuje, je medián. Znamená to ale, že
+Máme dataset v R jménem `ToothGrowth`, který obsahuje měření délky růstu zubu morčat (`len`), kterým byly podávány dva typy suplementu (`supp`); OJ - pomerančová šťáva a VC - vitamín C. Suplementy byly podávány v několika dávkách (`dose`).
 
-Add notches when you're comparing medians across two or more groups, each group has at least 15 observations, and the distributions are roughly symmetric. Skip them when you're exploring a single distribution, when sample sizes are small or unequal, or when your audience has never seen a notched box plot before.
+**Jaké byly hodnoty růstu zubů dle jednotlivých kategorií? Záleželo více na množství nebo na typu suplementu?**
 
 ------------------------------------------------------------------------
 
@@ -320,12 +318,16 @@ ggplot(trees, aes(Girth, Height)) +
 
 ### Jak vybrat mezi histogramem a denseplotem?
 
+Zde naleznete jednoduchou tabulku, která vám může pomoci s výběrem grafu.
+
 | Situace | Vhodný graf |
-|----|----|
+|------------------------------------|------------------------------------|
 | Chci ukázat **četnosti** | Histogram |
 | Chci ukázat **tvar rozdělení** | Density plot |
-| Chci obojí | Histogram + density plot |
-| Chceme porovnat **rozdělení mezi kategoriemi na ose x** | Violin plot |
+| Chci **obojí** | Histogram + density plot |
+| Chceme porovnat **tvar rozdělení mezi kategoriemi na ose x** | Violin plot |
+
+**Hm, co je to ale violin plot?**
 
 ------------------------------------------------------------------------
 
@@ -351,37 +353,188 @@ ggplot(diamonds,
 
 ### Kombinace boxplot a violin plotu
 
+Je možné si **boxplot vykreslit nad violin plot** a přímo tak získat informace o mediánu a quantilech.
+
 ```{r}
-#| code-line-numbers: "3-6"
+#| code-line-numbers: "2-5"
 ggplot(diamonds, aes(x = cut, y = price, fill = cut)) +
   geom_violin() +
-  geom_boxplot(
-    width = 0.1,
-    color = "white",
-    alpha = 0.4)
+  geom_boxplot(width = 0.1, #jak siroky ma byt
+               fill = "white", #jakou barvu ma mit
+               alpha = 0.7) #pruhlednost
 ```
-
-```{r}
-ggplot(diamonds,
-       aes(x = cut, y = price, fill = cut)) +
-  geom_violin(
-    quantiles = c(0.25, 0.5, 0.75),
-    quantile.colour = "white",
-    quantile.linetype = "solid",
-    quantile.linewidth = 1)
-```
-
 
 ------------------------------------------------------------------------
 
+Violin plot ovšem **umožňuje vykreslení quantilů přímo uvnitř sama sebe**.
+
+```{r}
+#| code-line-numbers: "3-6"
+ggplot(diamonds,
+       aes(x = cut, y = price, fill = cut)) +
+  geom_violin(quantiles = c(0.25, 0.5, 0.75), #urceni medianu a IQR
+              quantile.colour = "white",
+              quantile.linetype = "solid",
+              quantile.linewidth = 1)
+```
+
+------------------------------------------------------------------------
+
+## Jak tedy vybrat správný graf?
+
+Při výběru vhodného grafu pro vizualizaci je potřeba brát v potaz několik faktorů:
+
+- jaký typ dat vizualizujeme?
+
+- co chceme zjistit?
+
+- jaká je velikost datasetu?
+
+Na následujícím snímku je seznam vlastností námi probraných grafů, a kdy je dobré který používat.
+
+------------------------------------------------------------------------
+
+| Graf | Typ dat | K čemu slouží | Co zjistíme | Minimální doporučený počet pozorování |
+|---------------|---------------|---------------|---------------|---------------|
+| **Bar plot** | Kategoriální data | Porovnání četností nebo průměrů mezi skupinami | Která kategorie má vyšší/nižší hodnotu | **1+ pozorování na kategorii** |
+| **Histogram** | Numerická data | Zobrazení rozdělení hodnot | Tvar rozdělení, šikmost, vrcholy | **Alespoň 15 pozorování**, zvládne i méně ale zkreslující |
+| **Density plot** | Numerická data | Hladká verze histogramu | Celkový tvar rozdělení | **30+**, není vhodné pro malá data |
+| **Boxplot** | Numerická data (+ skupiny) | Souhrnné statistiky rozdělení | Medián, kvartily, outliers | **Alespoň 5 na skupinu** |
+| **Violin plot** | Numerická data (+ skupiny) | Boxplot + hustota rozdělení | Vše jako boxplot + detailní tvar distribuce | **30+ na skupinu**, není vhodné pro malá data |
+| **Scatter plot** | Numerická data | Vztah mezi proměnnými | Korelace, shluky, outliers | **Stačí minimum dat** |
+| **Line chart** | Numerická v čase nebo pořadí | Vývoj hodnot | Trendy, růst, pokles | **Alespoň 3–5+ hodnot** |
+
+------------------------------------------------------------------------
+
+### Procvičení - violin plot
+
+Dataset `ggplot2::midwest` obsahuje demografická a socioekonomická data o 437 okresech ve státech amerického Středozápadu z období kolem sčítání lidu v roce 2000.
+
+**Chceme zjistit, jaké je procento obyvatel okresu žijících pod hranicí chudoby (`percbelowpoverty`) v jednotlivých okresech, pokud hodnoty rozdělíme po státech (`state`).**
+
+------------------------------------------------------------------------
+
+## Samostatné cvičení
+
+```{r}
+#| echo: false
+countdown::countdown(minutes = 30,
+                     seconds = 0,
+                     start_immediately = FALSE,
+                     warn_when = 60,
+                     top = "0")
+```
+
+Výzkum zkoumá lexikální interference ("false friends") v češtině u bilingvních ukrajinských mluvčích (ukrajinština/ruština), kdy zkoumaní jedinci vyplňovali různé typy testů, ze kterých mohli získat skóre na základě správnosti.
+
+Data z výzkumu byly uloženy do excelového souboru `znalostjazyka.xlsx`.
+
+Soubor v sobě obsahuje několik listů. V jednom z nich jsou čistá data (`Výsledky_raw`), v jednom z nich jsou popisky sloupců (`Popis_sloupcu`) a v poslením listu - zároveň tom co nás zajímá - jsou výsledky celkových skóre (`Výsledky_scores`).
+
+**Z údajů v listu `Výsledky_scores` zjisti, jak se liší celkové skóre v testech pole dominantního jazyka zkoumaných jedinců.**
+
+------------------------------------------------------------------------
+
+## Řešení
+
+**Z údajů v listu `Výsledky_scores` zjisti, jak se liší celkové skóre v testech pole dominantního jazyka zkoumaných jedinců.**
+
+::: fragment
+1.  Načteme si soubor pomocí balíčku `readxl` a podíváme se na strukturu.
+
+    ```{r}
+    library(readxl)
+    znalostJazyka <- read_excel("znalostJazyka.xlsx", 
+                            sheet = "Výsledky_scores")
+
+    str(znalostJazyka)
+    ```
+:::
+
+::: fragment
+2.  Jak bylo vidět při načítání dat, některé sloupce mají totožné názvy a hodnoty a R nám je proto přejmenovalo. Zároveň to vypadá, že máme sloupce které jsou zcela prázdné.
+
+    ```{r}
+    #jsou tyto sloupce totozne?
+    identical(znalostJazyka$ID...1, znalostJazyka$ID...11)
+    #ktere sloupce obsahuji pouze NA hodnoty?
+    which(apply(is.na(znalostJazyka), 2, sum) == nrow(znalostJazyka))
+    ```
+
+    Nebo můžeme použít funkci, která je přímo ke sčítání sloupců určená.
+
+    ```{r}
+    which(colSums(is.na(znalostJazyka)) == nrow(znalostJazyka))
+    ```
+
+    A nebo se jednoduše podíváme na to, jaké informace o sloupci máme ve struktuře.
+
+    ![](images/clipboard-3473901586.png)
+:::
+
+::: fragment
+3.  Změňme si dataset tak, aby se v něm dalo snadno pracovat.
+
+    ```{r}
+    znalostJazyka <- znalostJazyka %>%
+      select(-ID...1:-ID...11) %>% #vyhod prazdne a duplicitni sloupce
+      rename( #prejmenuj sloupce
+        ID = ID...51,
+        uroven = A1_uroven...52,
+        dominantni_jazyk = A7_dominantní_jazyk) %>%
+      #presun relevantni sloupce dohromady dopredu
+      relocate(ID:dominantni_jazyk, celkove_score) %>%
+      #prejmenuj promenne
+      mutate(
+        dominantni_jazyk = replace(dominantni_jazyk,
+          dominantni_jazyk == "ru",
+          "Ruština"),
+        dominantni_jazyk = replace(dominantni_jazyk,
+                                   dominantni_jazyk == "ua",
+                                   "Ukrajinština")) %>%
+      mutate(across(1:3, as.factor)) #faktorizuj
+    ```
+:::
+
+::: fragment
+4.  Zkontrolujme si výsledný dataset.
+
+    ```{r}
+    str(znalostJazyka)
+    ```
+:::
+
+::: fragment
+5.  Vytvořme vizualizaci.
+
+    ```{r}
+    ggplot(znalostJazyka,
+       aes(x = dominantni_jazyk,
+           y = celkove_score,
+           fill = dominantni_jazyk)) + 
+      geom_boxplot() + 
+      geom_jitter(width = 0.1) +
+      labs(title = "Celkové skóre v testech podle dominantního jazyka žáka",
+           x = "Dominantní jazyk",
+           y = "Celkové skóre",
+           fill = "Dominantní jazyk") +
+      theme_minimal()
+    ```
+:::
+
+------------------------------------------------------------------------
 
 ## Domácí úkol
 
-1.  Z datasetu `datanewborns` zjistěte a zobrazte průměrnou váhu novorozence v závislosti na jeho pohlaví a počtu starších sourozenců.
+Vezměte si **svoje vlastní data**, načtěte je, zkontrolujte, transformujte tak jak bude třeba a vizualizujte je. Nemusíte vizualizovat všechny možné vztahy i kombinace, stačí pouze jeden (ale samozřejmě jich můžete udělat více).
 
-2.  Máme dataset `diamonds` v R, která v sobě obsahuje informace o typu a hodnotě jednotlivých diamantů. Pomocí grafu ukaž, jaká je distribuce ceny (`price`) na základě kvality zpracování (`cut`).
+**Zdůvodněte, proč jste vybrali právě tento typ vizualizace**, co z něj můžeme zjistit, atd.
 
-Skript s výpočtem zašlete nejpozději do pátku před příští hodinou na [lucie.hoskova\@ruk.cuni.cz](mailto:lucie.hoskova@ruk.cuni.cz)
+**Pohrajte si s vizualizací** - s barvami, popisky, nakloněním, orientací os a jiné. Představte si, že výsledný graf budete chtít publikovat.
+
+Nezapomeňte skript popsat tak, abych věděla, co se děje, opět ovšem žádné romány.
+
+**Projekt** (celý zip soubor projekt včetně skriptu a dat) s výpočtem zašlete nejpozději do pátku před příští hodinou na [lucie.hoskova\@ruk.cuni.cz](mailto:lucie.hoskova@ruk.cuni.cz)
 
 ------------------------------------------------------------------------
 
@@ -389,45 +542,79 @@ Skript s výpočtem zašlete nejpozději do pátku před příští hodinou na [
 
 ### Co když mám velmi malé datasety
 
+Může se stát, že **chceme vizualizovat dataset s velmi malým počtem měření**. Jaký graf k tomu použijeme?
+
+Dejme tomu, že máme [dataset](https://luc-hoskova.github.io/introR_CUNI/materialy/07_vizualizace_pokrocile/07_prezentace/butyrobetaine.txt), který v sobě obsahuje měření hodnot metabolitu butyrobetainu, jehož hodnoty byly měřeny u homozygotů (`+/+`), heterozygotů (`+/-`) a kontrolní skupiny (`controls`) ve moči a séru.
+
+Nejdříve si dataset připravíme pro vizualizaci.
+
 ```{r}
 butyrobetaine <- read.delim2("butyrobetaine.txt", sep = "")
 str(butyrobetaine)
 
 butyrobetaine <- butyrobetaine %>%
   mutate(across(-3, as.factor))
+```
 
-butyrobetaine %>%
-  count(group, material)
+Jak vidíme, **dataset je opravdu malý** - žádná kombinace nepřesáhne počet deseti měření.
 
+```{r}
+table(butyrobetaine$group, butyrobetaine$material)
+```
+
+------------------------------------------------------------------------
+
+**Nejlepší by v tuto chvíli bylo ukázat hodnoty v tabulce**, co ale když opravdu chceme vizualizaci? Nějakou, která by nám neukázala pouhé poměry množství, ale jednotlivé hodnoty individuálních kombinací?
+
+```{r}
 ggplot(butyrobetaine) +
   aes(group, butyrobetaine, fill = material) +
   geom_boxplot()
 ```
 
+------------------------------------------------------------------------
+
+Jak vidíme, máme tak málo hodnot že ani boxplot, graf schopný zobrazování malých datasetů, nám zde nic neukáže.
+
+**Pokud máme hodnot opravdu málo, nejjednodušší je je všechny zobrazit.**
+
+A který graf nám zobrazí jednotlivé body a ještě umožňuje jejich rozptýlení po ose x pro lepší zobrazení?
+
+::: fragment
+`geom_jitter`
+:::
+
+------------------------------------------------------------------------
+
 ```{r}
 ggplot(butyrobetaine) +
   aes(group, butyrobetaine, color = group) +
   geom_jitter(
-    width = 0.15,
-    height = 0,
-    alpha = 0.6,
-    size = 2) +
+    width = 0.15, height = 0, alpha = 0.6, size = 2) +
   facet_grid(material ~ ., scales = "fixed") +
-  labs(y = "Butyrobetaine level")
+  labs(y = "Butyrobetaine metabolite level (mmmol/mol of creatine)")
 ```
 
 ------------------------------------------------------------------------
 
 ### Zobrazení jak jitter bodů tak outliers
 
+Je možné, že si v grafu chceme zobrazit nejenom naměřené hodnoty, ale i outliers - a **pořád je nechceme duplikovat**.
+
+Řešení je jednoduché - použijeme jak `outliers = TRUE` tak `geom_jitter`. Data, která do `geom_jitter`budou vkládána, ovšem **musí být upravena tak, aby neobsahovala samotné odlehlé body** - musíme vytvořit subset bez nich.
+
+K tomuto lze šikovně použít již zmíněnou funkci `boxplot.stats`.
+
+------------------------------------------------------------------------
+
 ```{r}
+#| code-line-numbers: "4-7"
 ggplot(airquality, aes(x = "", y = Ozone)) +
   geom_boxplot() +
   geom_jitter(
+    #zobraz pouze ty hodnoty, ktere nejsou odlehle
     data = subset(
       airquality,
       !Ozone %in% boxplot.stats(Ozone)$out),
-    width = 0.1,
-    alpha = 0.5,
-    color = "red")
+    width = 0.1, color = "lightgreen")
 ```
