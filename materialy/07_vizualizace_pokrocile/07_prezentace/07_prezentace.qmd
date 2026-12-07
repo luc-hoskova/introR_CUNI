@@ -154,7 +154,7 @@ Na základě dodaných dat a kódu **určete, co se autorstvo snažilo zjistit**
 
 Na konci **navrhněte svoje vlastní řešení výzkumných otázek** - jak byste kód správně napsali vy?
 
-#### Zazipovaný projekt (správný skript, data a PDF/Word/skript s popisem toho, co se děje ve zpracovávaném kódu) zašlete nejpozději do **07.02.** na [lucie.hoskova\@ruk.cuni.cz](#0)
+#### Zazipovaný projekt (špatný i váš správný skript, data a PDF/Word/skript s popisem toho, co se děje ve zpracovávaném kódu) zašlete nejpozději do **07.02.** na [lucie.hoskova\@ruk.cuni.cz](#0)
 
 ------------------------------------------------------------------------
 
