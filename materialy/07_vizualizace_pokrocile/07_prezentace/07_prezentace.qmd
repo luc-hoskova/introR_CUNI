@@ -22,9 +22,10 @@ execute:
 ::: incremental
 - opakování z minulé hodiny
 - kontrola domácího úkolu
+- zpětná vazba k závěrečnému projektu
 - boxplot
-- violin grafy
 - denseploty
+- violin grafy
 - heatmapy
 :::
 
@@ -49,12 +50,12 @@ library(ggplot2)
     ```{r}
     dataNewborns <- read.delim("newborns.txt")
     str(dataNewborns)
-    
+
     sum(is.na(dataNewborns))
     dataNewborns <- na.omit(dataNewborns)
     #proc faktorizujeme?
-    dataNewborns$sex.C <- as.factor(dataNewborns$sex.C)
-    dataNewborns$prch.N <- as.factor(dataNewborns$prch.N)
+    dataNewborns <- dataNewborns %>%
+      mutate(across(c(sex.C, prch.N), as.factor))
     str(dataNewborns)
     ```
 :::
@@ -85,6 +86,7 @@ library(ggplot2)
 
 ::: fragment
 3.  To je nová funkce z typů na doma, co když chceme použít `geom_bar`?
+
     ```{r}
     ggplot(meanWeightSexPrch,
        aes(x = prch.N,
@@ -115,7 +117,7 @@ library(ggplot2)
 :::
 
 ::: fragment
-2.  Chceme porovnávat kategorie, takže 
+2.  Chceme porovnávat numerickou distribuci kategorie `cut`, takže vybíráme histogram.
 
     ```{r}
     ggplot(diamonds,
@@ -136,89 +138,242 @@ library(ggplot2)
 
 ------------------------------------------------------------------------
 
-## Co je to boxplot a co nám může ukázat?
+## Závěrečný projekt
 
-Barplot je graf určený k zobrazování a porovnávání četností, počtů nebo jiných souhrnných hodnot mezi kategoriemi. Každé kategorii odpovídá jeden sloupec, jehož výška reprezentuje hodnotu.
+Co vám dalo největší problém při zpracovávání dat?
 
-::: incremental
-1.  Předávání informací o datech
-2.  Vizuální kontrola dat
-:::
-
-obrázek boxplot
-
-Akorá když bude mít 20 a více hodnot
-
-Výhody barplotu
-jednoduchý na interpretaci,
-vhodný pro kategoriální data,
-umožňuje snadné porovnání skupin,
-funguje dobře i při malém počtu pozorování.
-Nevýhody barplotu
-zobrazuje pouze souhrnné informace,
-neukazuje rozložení dat uvnitř skupiny,
-při velkém počtu kategorií se stává nepřehledným.
+Byly dodaná data nějak zvláštní? Změnili byste na nich něco?
 
 ------------------------------------------------------------------------
 
-### Nemůžeme k zobrazení rozptylu jednoduše použít histogram?
+## Boxplot
 
-Ano, pokud chceme vidět trendy a směry rozptylu, nedá nám ale kokrétní hodnoty jako medián
+> Barplot je graf určený k zobrazování a porovnávání quartilů, mediánu a odchylek dat. Umožňuje rozdělování dle kateogrií.
+>
+> Každé kategorii odpovídá jeden sloupec, přičemž samotný boxplot ukazuje statistické hodnoty, nikoliv absolutní četnost.
+
+------------------------------------------------------------------------
+
+![](images/clipboard-4238755326.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+### Tvorba boxplotu pomocí `ggplot2`
+
+Dejme tomu, že si chceme vizualizovat hodnoty ceny damantů (`price`) z datasetu `diamonds` na základě jejich výbrusu (`cut`) a čistoty (`clarity`).
+
+```{r}
+library(ggplot2)
+ggplot(diamonds,
+       aes(x = clarity,
+           y = price,
+           fill = cut)) + #dle ceho dale rozdelime hodnoty na x
+  geom_boxplot()
+```
+
+------------------------------------------------------------------------
+
+### Výhody a nevýhody boxplotu
+
+| výhody | nevýhody |
+|------------------------------------|------------------------------------|
+| jednoduchý na interpretaci | zobrazuje pouze souhrnné informace |
+| umožňuje snadné porovnání skupin | neukazuje rozložení dat uvnitř skupiny |
+| funguje dobře i při malém počtu pozorování | při velkém počtu kategorií se stává nepřehledným |
+
+------------------------------------------------------------------------
+
+### Co nám boxplot vše může ukázat?
+
+Vytvořme si boxplot, který nám ukáže statistické hodnoty jednotlivých měření hodnot ozonu ve vzduchu z datasetu `airquality`.
+
+```{r}
+#| output: false
+ggplot(airquality, aes(y = Ozone)) +
+  geom_boxplot()
+```
+
+**Existuje funkce, která nám vypočítá odlehlé hodnoty i mimo graf.**
+
+```{r}
+boxplot.stats(airquality$Ozone)$out
+```
+
+------------------------------------------------------------------------
+
+![](images/clipboard-916296017.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+Některé z těchto informací si můžeme ověřit i zobrazením na histogramu.
+
+```{r}
+ggplot(airquality, aes(x = Ozone)) +
+  geom_histogram()
+```
 
 ------------------------------------------------------------------------
 
 ### Boxplot vs histogram
 
-Vytvoříme graf, který nám ukáže **váha novorozenců podle počtu starších sourozenců**.
+| Situace | Histogram | Boxplot |
+|------------------------|------------------------|------------------------|
+| Chci vidět **tvar rozdělení dat** | ✅ Ano | ❌ Ne |
+| Chci zjistit, zda jsou data **splňují normalitu** | ✅ Ano | ⚠️ Jen orientačně |
+| Chci vidět **šikmost rozdělení** | ✅ Ano | ⚠️ Částečně |
+| Chci zobrazit **medián** | ❌ Ne | ✅ Ano |
+| Chci zobrazit **kvartily a IQR** | ❌ Ne | ✅ Ano |
+| Chci rychle najít **odlehlé hodnoty (outliers)** | ⚠️ Obtížně | ✅ Ano |
+| Chci porovnat **více skupin mezi sebou** | ⚠️ Méně přehledné | ✅ Ideální |
 
-Barplot	Histogram
-Kategorie na ose x	Číselné intervaly na ose x
-Porovnává skupiny	Zobrazuje rozdělení spojité proměnné
-Mezi sloupci bývá mezera	Sloupce na sebe navazují
-Vhodný pro faktory	Vhodný pro numerická data
-Zobrazuje četnost kategorií nebo agregované hodnoty	Zobrazuje četnost hodnot v intervalech
+------------------------------------------------------------------------
 
+### Zobrazení jednotlivých měření
+
+Boxplot nám umožňuje zobrazovat nejenom odlehlé hodnoty, ale i **samostatná měření**.
+
+```{r}
+#| code-line-numbers: "4-6"
+#jakekoliv body vyzaduji definici jak x tak y
+ggplot(airquality, aes(x = "Ozone measurements", y = Ozone)) +
+  geom_boxplot(outliers = FALSE) + #nechceme duplikovat zobrazeni odlehlych hodnot
+  geom_jitter(width = 0.1, #jaky je jejich rozptyl
+              alpha = 0.5,
+              color = "red")
+```
+
+------------------------------------------------------------------------
+
+### Zářez
+
+Jedna z hodnot, kterou nám boxplot ukazuje, je medián. Znamená to ale, že
+
+Add notches when you're comparing medians across two or more groups, each group has at least 15 observations, and the distributions are roughly symmetric. Skip them when you're exploring a single distribution, when sample sizes are small or unequal, or when your audience has never seen a notched box plot before.
 
 ------------------------------------------------------------------------
 
 ## Denseplot
 
+> Graf podobný histogramu, vyjadřující hustotu numerické hodnoty v souvislé křivce, nikoli přesné četnosti v jednotlivých intervalech.
+
+```{r}
+ggplot(chickwts, aes(x = weight)) +
+  geom_density()
+```
+
+------------------------------------------------------------------------
+
+```{r}
+#| code-line-numbers: "2-7"
+ggplot(chickwts, aes(x = weight)) +
+  geom_density(bw = "nrd", #metoda vyhlazeni krivky
+               color = "darkblue", #barva krivky
+               lwd = 1, #sirka krivky
+               linetype = "dashed", #typ krivky
+               fill = "pink", #barva oblasti
+               alpha = 0.4)
+```
+
 ------------------------------------------------------------------------
 
 ### Denseplot navrch histogramu
 
-**No... to nevypadá úplně nejlíp. Opravdu bychom měli používat bodový graf?**
+A co kdybychom oba tyto typy grafů **spojili dohromady**?
 
-::: callout-important
-## Volba grafu je závislá na typu dat
+```{r}
+#| code-line-numbers: "2-5"
+ggplot(chickwts, aes(x = weight)) +
+  #osa y musi byt hustota ne count
+  geom_histogram(aes(y = after_stat(density)),
+                 bins = nclass.Sturges(chickwts$weight)) +
+  #co by se stalo pri prohozeni poradi grafu?
+  geom_density(color = "red", linewidth = 1) 
+```
 
-Není možné používat grafy náhodně - **specifické typy grafů jsou určené pro vizualizaci různých typů dat**. (A u analýz je tato informace důležitá dvojnásob.)
+------------------------------------------------------------------------
+
+### ...ale nejsou denseploty doslova ukazately hustoty?
+
+Denseploty ukazují, jak moc "nahuštěné" jsou jednotlivá data u sebe.
+
+**Nic ale neříká, že musí ukazovat pouze křivku na jedné ose :\].**
+
+Ukažme si, jaká je koncentrace jednotlivých měčení v datasetu `trees`, kde se měří výška `Height` a obvod `Girth` stromů.
+
+::: callout-tip
+## Dva typy denseplotů
+
+2D denseploty se vytvoří pomocí funkce `geom_density_2d_filled` či `geom_density_2d` v závislosti na tom, zda chceme barevně vyplnit oblast mezi jednotlivými křivkami určujícími hustotu výskytu.
 :::
 
-![](images/clipboard-2165304758.png){fig-align="center"}
+------------------------------------------------------------------------
+
+```{r}
+ggplot(trees, aes(Girth, Height)) +
+  geom_point() + #jednotlive hodnoty, neni nutne
+  #existuje i jednoducha geom_density_2d
+  geom_density_2d_filled(alpha = 0.7) + #aby byly videt jednotlive body
+  theme_classic()
+```
 
 ------------------------------------------------------------------------
 
-### ...ale nejsou denseploty ukazately hustoty?
+### Jak vybrat mezi histogramem a denseplotem?
 
-Scatterplot aka geom_point s geom_density_2d
-
-> Data, která vyjadřují určitou vlastnost nebo charakteristiku; jinými slovy data, která lze rozdělit do kategorií.
-
-- **Nominální data**
-  - data, která lze rozdělit do kategorií, mezi nimiž však neexistuje žádné přirozené pořadí
-  - krevní skupina, barva očí, typ barvení buněk daného vzorku
-- **Ordinální data**
-  - data, která lze rozdělit do kategorií a zároveň je lze seřadit podle určitého pořadí
-    - jednu kategorii lze tedy zařadit výše nebo níže než jinou
-  - novorozenec, batole, dítě, dospívající, dospělý, senior
-  - první, druhý, třetí - 1, 2, 3
+| Situace | Vhodný graf |
+|----|----|
+| Chci ukázat **četnosti** | Histogram |
+| Chci ukázat **tvar rozdělení** | Density plot |
+| Chci obojí | Histogram + density plot |
+| Chceme porovnat **rozdělení mezi kategoriemi na ose x** | Violin plot |
 
 ------------------------------------------------------------------------
 
-## Violin graf
+### Vztah mezi density plotem a violin plotem
+
+Zde si můžeme velmi dobře prohlédnout, jak denseplot je defakto pouze polovinou houslového grafu.
+
+![](images/clipboard-3857134518.png){fig-align="center"}
 
 ------------------------------------------------------------------------
+
+## Violin plot (houslový graf)
+
+> Graf používaný k vizualizaci numerických hodnot podle kategorií. Kombinuje vlastnosti boxplotu a denseplotu.
+
+```{r}
+ggplot(diamonds,
+       aes(x = cut, y = price, fill = cut)) +
+  geom_violin()
+```
+
+------------------------------------------------------------------------
+
+### Kombinace boxplot a violin plotu
+
+```{r}
+#| code-line-numbers: "3-6"
+ggplot(diamonds, aes(x = cut, y = price, fill = cut)) +
+  geom_violin() +
+  geom_boxplot(
+    width = 0.1,
+    color = "white",
+    alpha = 0.4)
+```
+
+```{r}
+ggplot(diamonds,
+       aes(x = cut, y = price, fill = cut)) +
+  geom_violin(
+    quantiles = c(0.25, 0.5, 0.75),
+    quantile.colour = "white",
+    quantile.linetype = "solid",
+    quantile.linewidth = 1)
+```
+
+
+------------------------------------------------------------------------
+
 
 ## Domácí úkol
 
@@ -252,7 +407,27 @@ ggplot(butyrobetaine) +
 ```{r}
 ggplot(butyrobetaine) +
   aes(group, butyrobetaine, color = group) +
-  geom_point() +
-  facet_grid(material ~ ., scales = "fixed")
+  geom_jitter(
+    width = 0.15,
+    height = 0,
+    alpha = 0.6,
+    size = 2) +
+  facet_grid(material ~ ., scales = "fixed") +
+  labs(y = "Butyrobetaine level")
 ```
 
+------------------------------------------------------------------------
+
+### Zobrazení jak jitter bodů tak outliers
+
+```{r}
+ggplot(airquality, aes(x = "", y = Ozone)) +
+  geom_boxplot() +
+  geom_jitter(
+    data = subset(
+      airquality,
+      !Ozone %in% boxplot.stats(Ozone)$out),
+    width = 0.1,
+    alpha = 0.5,
+    color = "red")
+```
