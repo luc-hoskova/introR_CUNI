@@ -148,6 +148,16 @@ Co jste si z práce na závěrečném projektu odnesli pro budoucí vytváření
 
 ------------------------------------------------------------------------
 
+### Druhá část závěrečného projektu
+
+Na základě dodaných dat a kódu zjistěte, co se autorstvo snažilo zjistit v každé ze čtyř úloh. Popište o co se snaží, co provádí v jedotlivých řádcích a jaké věci udělali při vytváření kódu špatně.
+
+Na konci navrhněte svoje vlastní řešení výzkumných otázek - jak byste kód správně napsali vy?
+
+Zazipovaný projekt (správný skript, data a PDF/Word/skript s popisem toho, co se děje v dodném kódu) zašlete nejpozději do **07.02.** na [lucie.hoskova\@ruk.cuni.cz](#0)
+
+------------------------------------------------------------------------
+
 ## Boxplot
 
 > Barplot je graf určený k zobrazování a porovnávání quartilů, mediánu a odchylek dat. Umožňuje rozdělování dle kateogrií.
@@ -433,6 +443,8 @@ Soubor v sobě obsahuje několik listů. V jednom z nich jsou čistá data (`Vý
 
 **Z údajů v listu `Výsledky_scores` zjisti, jak se liší celkové skóre v testech pole dominantního jazyka zkoumaných jedinců.**
 
+Nezapomeňte si nejdříve dataset transformovat do vhodné podoby!
+
 ------------------------------------------------------------------------
 
 ## Řešení
@@ -452,7 +464,7 @@ Soubor v sobě obsahuje několik listů. V jednom z nich jsou čistá data (`Vý
 :::
 
 ::: fragment
-2.  Jak bylo vidět při načítání dat, některé sloupce mají totožné názvy a hodnoty a R nám je proto přejmenovalo. Zároveň to vypadá, že máme sloupce které jsou zcela prázdné.
+2.  Jak bylo vidět při načítání dat, některé sloupce mají totožné názvy a R nám je proto přejmenovalo. Zároveň to vypadá, že máme sloupce které jsou zcela prázdné.
 
     ```{r}
     #jsou tyto sloupce totozne?
@@ -534,7 +546,7 @@ Vezměte si **svoje vlastní data**, načtěte je, zkontrolujte, transformujte t
 
 Nezapomeňte skript popsat tak, abych věděla, co se děje, opět ovšem žádné romány.
 
-**Projekt** (celý zip soubor projekt včetně skriptu a dat) s výpočtem zašlete nejpozději do pátku před příští hodinou na [lucie.hoskova\@ruk.cuni.cz](mailto:lucie.hoskova@ruk.cuni.cz)
+**Projekt** (celý zip soubor projekt včetně skriptu a dat) s výpočtem zašlete nejpozději do **27.12.** na [lucie.hoskova\@ruk.cuni.cz](#0)
 
 ------------------------------------------------------------------------
 

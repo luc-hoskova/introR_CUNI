@@ -2130,6 +2130,13 @@ if (!window.customElements.get('countdown-timer')) {
 <p>Byla dodaná data nějak zvláštní? Změnili byste na nich něco? Co to znamená pro vaši budoucí práci s cizými daty?</p>
 <p>Co jste si z práce na závěrečném projektu odnesli pro budoucí vytváření vašich vlastních datasetů?</p>
 </section>
+<section class="slide level2">
+
+<h3 id="druhá-část-závěrečného-projektu">Druhá část závěrečného projektu</h3>
+<p>Na základě dodaných dat a kódu zjistěte, co se autorstvo snažilo zjistit v každé ze čtyř úloh. Popište o co se snaží, co provádí v jedotlivých řádcích a jaké věci udělali při vytváření kódu špatně.</p>
+<p>Na konci navrhněte svoje vlastní řešení výzkumných otázek - jak byste kód správně napsali vy?</p>
+<p>Zazipovaný projekt (správný skript, data a PDF/Word/skript s popisem toho, co se děje v dodném kódu) zašlete nejpozději do <strong>07.02.</strong> na <a href="#/0">lucie.hoskova@ruk.cuni.cz</a></p>
+</section>
 <section id="boxplot" class="slide level2">
 <h2>Boxplot</h2>
 <blockquote>
@@ -2533,6 +2540,7 @@ if (!window.customElements.get('countdown-timer')) {
 <p>Data z výzkumu byly uloženy do excelového souboru <code>znalostjazyka.xlsx</code>.</p>
 <p>Soubor v sobě obsahuje několik listů. V jednom z nich jsou čistá data (<code>Výsledky_raw</code>), v jednom z nich jsou popisky sloupců (<code>Popis_sloupcu</code>) a v poslením listu - zároveň tom co nás zajímá - jsou výsledky celkových skóre (<code>Výsledky_scores</code>).</p>
 <p><strong>Z údajů v listu <code>Výsledky_scores</code> zjisti, jak se liší celkové skóre v testech pole dominantního jazyka zkoumaných jedinců.</strong></p>
+<p>Nezapomeňte si nejdříve dataset transformovat do vhodné podoby!</p>
 </section>
 <section id="řešení" class="slide level2 scrollable">
 <h2>Řešení</h2>
@@ -2607,7 +2615,7 @@ if (!window.customElements.get('countdown-timer')) {
 </div>
 <div class="fragment">
 <ol start="2" type="1">
-<li><p>Jak bylo vidět při načítání dat, některé sloupce mají totožné názvy a hodnoty a R nám je proto přejmenovalo. Zároveň to vypadá, že máme sloupce které jsou zcela prázdné.</p>
+<li><p>Jak bylo vidět při načítání dat, některé sloupce mají totožné názvy a R nám je proto přejmenovalo. Zároveň to vypadá, že máme sloupce které jsou zcela prázdné.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href aria-label="1"></a><span class="co">#jsou tyto sloupce totozne?</span></span>
 <span id="cb31-2"><a href aria-label="2"></a><span class="fu">identical</span>(znalostJazyka<span class="sc">$</span>ID...<span class="dv">1</span>, znalostJazyka<span class="sc">$</span>ID...<span class="dv">11</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2750,7 +2758,7 @@ A5_bezna_komunikace    A6_jazyk_mysleni A7_dominantni_jazyk    A8_pomocny_jazyk
 <p><strong>Zdůvodněte, proč jste vybrali právě tento typ vizualizace</strong>, co z něj můžeme zjistit, atd.</p>
 <p><strong>Pohrajte si s vizualizací</strong> - s barvami, popisky, nakloněním, orientací os a jiné. Představte si, že výsledný graf budete chtít publikovat.</p>
 <p>Nezapomeňte skript popsat tak, abych věděla, co se děje, opět ovšem žádné romány.</p>
-<p><strong>Projekt</strong> (celý zip soubor projekt včetně skriptu a dat) s výpočtem zašlete nejpozději do pátku před příští hodinou na <a href="mailto:lucie.hoskova@ruk.cuni.cz">lucie.hoskova@ruk.cuni.cz</a></p>
+<p><strong>Projekt</strong> (celý zip soubor projekt včetně skriptu a dat) s výpočtem zašlete nejpozději do <strong>27.12.</strong> na <a href="#/0">lucie.hoskova@ruk.cuni.cz</a></p>
 </section>
 <section id="tipy-navíc-pro-samostudium" class="slide level2">
 <h2>Tipy navíc pro samostudium</h2>
