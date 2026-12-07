@@ -5,33 +5,45 @@ znalostJazyka <- read_excel("znalostJazyka.xlsx",
 str(znalostJazyka)
 head(znalostJazyka)
 
-!is.na(znalostJazyka$A1_uroven...2) %>% sum()
 identical(znalostJazyka$ID...1, znalostJazyka$ID...11)
+which(colSums(is.na(znalostJazyka)) == nrow(znalostJazyka))
 
 znalostJazyka <- znalostJazyka %>%
-  select(-ID...1:-ID...11)
-
-znalostJazyka <- znalostJazyka %>%
-  rename(ID = ID...51,
-         uroven = A1_uroven...52,
-         dominantni_jazyk = A7_dominantní_jazyk) %>%
-  relocate(ID:dominantni_jazyk)
-
-znalostJazyka <- znalostJazyka %>%
+  select(-ID...1:-ID...11) %>%
+  rename(
+    ID = ID...51,
+    uroven = A1_uroven...52,
+    dominantni_jazyk = A7_dominantní_jazyk
+  ) %>%
+  relocate(ID:dominantni_jazyk) %>%
+  mutate(
+    dominantni_jazyk = replace(
+      dominantni_jazyk,
+      dominantni_jazyk == "ru",
+      "Ruština"
+    ),
+    dominantni_jazyk = replace(
+      dominantni_jazyk,
+      dominantni_jazyk == "ua",
+      "Ukrajinština"
+    )
+  ) %>%
   mutate(across(1:3, as.factor))
-
-table(znalostJazyka$uroven)
 
 str(znalostJazyka)
 
-ggplot(znalostJazyka, aes(x = "Celkové skóre",
-                          y = celkove_score)) +
-  geom_boxplot()
-
-ggplot(znalostJazyka) +
-  aes(x = uroven,
-      y = celkove_score) +
-  geom_boxplot()
+ggplot(znalostJazyka,
+       aes(x = dominantni_jazyk,
+           y = celkove_score,
+           fill = dominantni_jazyk)) + 
+  geom_boxplot() + 
+  geom_jitter(width = 0.1) +
+  labs(
+    title = "Celkové skóre v testech podle dominantního jazyka žáka",
+    x = "Dominantní jazyk",
+    y = "Celkové skóre",
+    fill = "Dominantní jazyk") +
+  theme_minimal()
 
 ##############
 

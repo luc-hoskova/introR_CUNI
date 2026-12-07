@@ -117,7 +117,7 @@ library(ggplot2)
 :::
 
 ::: fragment
-2.  Chceme porovnávat numerickou distribuci kategorie `cut`, takže vybíráme histogram.
+2.  Chceme porovnávat numerickou distribuci kategorie `cut`, takže z grafů co známe vybíráme histogram.
 
     ```{r}
     ggplot(diamonds,
@@ -150,11 +150,11 @@ Co jste si z práce na závěrečném projektu odnesli pro budoucí vytváření
 
 ### Druhá část závěrečného projektu
 
-Na základě dodaných dat a kódu zjistěte, co se autorstvo snažilo zjistit v každé ze čtyř úloh. Popište o co se snaží, co provádí v jedotlivých řádcích a jaké věci udělali při vytváření kódu špatně.
+Na základě dodaných dat a kódu **určete, co se autorstvo snažilo zjistit** v každé ze čtyř úloh. Popište o co se snaží, co provádí v jedotlivých řádcích a jaké věci udělali při vytváření kódu špatně.
 
-Na konci navrhněte svoje vlastní řešení výzkumných otázek - jak byste kód správně napsali vy?
+Na konci **navrhněte svoje vlastní řešení výzkumných otázek** - jak byste kód správně napsali vy?
 
-Zazipovaný projekt (správný skript, data a PDF/Word/skript s popisem toho, co se děje v dodném kódu) zašlete nejpozději do **07.02.** na [lucie.hoskova\@ruk.cuni.cz](#0)
+#### Zazipovaný projekt (správný skript, data a PDF/Word/skript s popisem toho, co se děje ve zpracovávaném kódu) zašlete nejpozději do **07.02.** na [lucie.hoskova\@ruk.cuni.cz](#0)
 
 ------------------------------------------------------------------------
 
@@ -318,8 +318,7 @@ Ukažme si, jaká je koncentrace jednotlivých měčení v datasetu `trees`, kde
 
 ```{r}
 ggplot(trees, aes(Girth, Height)) +
-  geom_point() + #jednotlive hodnoty, neni nutne
-  #existuje i jednoducha geom_density_2d
+  geom_point() + #jednotlive hodnoty
   geom_density_2d_filled(alpha = 0.7) + #aby byly videt jednotlive body
   theme_classic()
 ```
@@ -366,7 +365,7 @@ ggplot(diamonds,
 Je možné si **boxplot vykreslit nad violin plot** a přímo tak získat informace o mediánu a quantilech.
 
 ```{r}
-#| code-line-numbers: "2-5"
+#| code-line-numbers: "3-5"
 ggplot(diamonds, aes(x = cut, y = price, fill = cut)) +
   geom_violin() +
   geom_boxplot(width = 0.1, #jak siroky ma byt
@@ -437,13 +436,13 @@ countdown::countdown(minutes = 30,
 
 Výzkum zkoumá lexikální interference ("false friends") v češtině u bilingvních ukrajinských mluvčích (ukrajinština/ruština), kdy zkoumaní jedinci vyplňovali různé typy testů, ze kterých mohli získat skóre na základě správnosti.
 
-Data z výzkumu byly uloženy do excelového souboru `znalostjazyka.xlsx`.
+Data z výzkumu byly uloženy do excelového souboru [`znalostJazyka.xlsx`](https://luc-hoskova.github.io/introR_CUNI/materialy/07_vizualizace_pokrocile/07_prezentace/znalostJazyka.xlsx).
 
 Soubor v sobě obsahuje několik listů. V jednom z nich jsou čistá data (`Výsledky_raw`), v jednom z nich jsou popisky sloupců (`Popis_sloupcu`) a v poslením listu - zároveň tom co nás zajímá - jsou výsledky celkových skóre (`Výsledky_scores`).
 
 **Z údajů v listu `Výsledky_scores` zjisti, jak se liší celkové skóre v testech pole dominantního jazyka zkoumaných jedinců.**
 
-Nezapomeňte si nejdříve dataset transformovat do vhodné podoby!
+Nezapomeňte si nejdříve dataset transformovat do vhodné podoby! Upravte si sloupce, vyberte si je, přejmenujte je...
 
 ------------------------------------------------------------------------
 
@@ -464,7 +463,7 @@ Nezapomeňte si nejdříve dataset transformovat do vhodné podoby!
 :::
 
 ::: fragment
-2.  Jak bylo vidět při načítání dat, některé sloupce mají totožné názvy a R nám je proto přejmenovalo. Zároveň to vypadá, že máme sloupce které jsou zcela prázdné.
+2.  Jak bylo vidět při načítání dat, některé sloupce mají totožné názvy a R nám je proto přejmenovalo. Zároveň to vypadá, že máme sloupce které jsou zcela prázdné a jiné, které jsou pouhé duplikáty.
 
     ```{r}
     #jsou tyto sloupce totozne?
@@ -556,7 +555,7 @@ Nezapomeňte skript popsat tak, abych věděla, co se děje, opět ovšem žádn
 
 Může se stát, že **chceme vizualizovat dataset s velmi malým počtem měření**. Jaký graf k tomu použijeme?
 
-Dejme tomu, že máme [dataset](https://luc-hoskova.github.io/introR_CUNI/materialy/07_vizualizace_pokrocile/07_prezentace/butyrobetaine.txt), který v sobě obsahuje měření hodnot metabolitu butyrobetainu, jehož hodnoty byly měřeny u homozygotů (`+/+`), heterozygotů (`+/-`) a kontrolní skupiny (`controls`) ve moči a séru.
+Dejme tomu, že máme [dataset](https://luc-hoskova.github.io/introR_CUNI/materialy/07_vizualizace_pokrocile/07_prezentace/butyrobetaine.txt), který v sobě obsahuje měření hodnot metabolitu butyrobetainu, jehož hodnoty byly měřeny u homozygotů (`+/+`), heterozygotů (`+/-`) a kontrolní skupiny (`controls`) v moči a séru.
 
 Nejdříve si dataset připravíme pro vizualizaci.
 
@@ -630,3 +629,9 @@ ggplot(airquality, aes(x = "", y = Ozone)) +
       !Ozone %in% boxplot.stats(Ozone)$out),
     width = 0.1, color = "lightgreen")
 ```
+
+------------------------------------------------------------------------
+
+### Heatmapy
+
+Bude dodáno během týdne.

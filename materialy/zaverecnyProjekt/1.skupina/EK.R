@@ -1,5 +1,5 @@
 library(tidyverse)
-rodicky_source <- read_csv("Otevrena-data-NR-12-16-rodicky-cesko.csv/Otevrena-data-NR-12-16-rodicky-cesko.csv")
+rodicky_source <- read_csv("Otevrena-data-NR-12-16-rodicky-cesko.csv")
 str(rodicky_source)
 head(rodicky_source)
 glimpse(rodicky_source)

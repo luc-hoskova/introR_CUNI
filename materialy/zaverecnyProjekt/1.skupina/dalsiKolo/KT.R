@@ -50,6 +50,6 @@ text_vzdelani
 ctverka <- data.frame(rodicky_cesko)
 posledni <- sort(table(ctverka[, 1]))
 
-rozdil_porodu <- as.numeric(posledni[length(posledni)]) - as.numeric(posledni[1]) # 1 řádek = 1 dítě
+rozdil_porodu <- as.numeric(posledni[length(posledni)]) - as.numeric(posledni[1])
 
 rozdil_porodu

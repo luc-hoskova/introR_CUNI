@@ -132,8 +132,7 @@ vysledek <- data.frame(pocty_stavu,
                             "Stav40","Stav41","Stav42","Stav43","Stav44"));vysledek
 vysledek[vysledek[,1] == max(vysledek[,1]),]
 
-#Řešení úkolu 3) Stav23 = Nejvíce dětí se narodilo vdaným ženám (vč.družek) se SŠ s maturitou.
-#4) Jaký je rozdíl v počtu narozených dětí mezi roky s nejvyšším a nejnižším počtem porodů?
+#4
 rok <- rodicky[,c("rok_porodu")];rok
 unique(rok)
 roky_porodu <- data.frame(rok); roky_porodu
