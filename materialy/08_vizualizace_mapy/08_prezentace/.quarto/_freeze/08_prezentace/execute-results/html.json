@@ -1,0 +1,19 @@
+{
+  "hash": "3e2b843b62b72247254e3595b9a2b09d",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Mapy, 3D a interaktivní grafy\"\nsubtitle: \"Zpracovávání výzkumných dat pomocí jazyka R\"\ntitle-slide-attributes:\n  data-background-color: rgb(233, 84, 32)\nformat:\n  revealjs:\n    self-contained: true\n    theme: default\n    scrollable: true\nengine: knitr\nfilters:\n  - line-highlight\nexecute:\n  echo: true\n  warning: false\n  cache: true\n---\n\n## Program\n\n::: incremental\n- opakování z minulé hodiny\n:::\n\n------------------------------------------------------------------------\n\n## Kontrola domácí práce\n\n------------------------------------------------------------------------\n\n## Co je potřeba mít stažené\n\nbalíčky rnaturalearth, rnaturalearthdata, sf, ggmap\n\ninstall.packages(\n  \"rnaturalearth\",\n  type = \"binary\" #binary znamena predkompilovany balicek a R ho nemusi chroustat\n)\n\n------------------------------------------------------------------------\n\nCo jsou to geografcká data\n\njakou mohou mít podobu: body, čáry, plochy\n\n------------------------------------------------------------------------\n\n## Mapy\n\nJe potřebs mít dvě věci:\n\n1 nějaké baseline mapy na které se to bude mapovat\n\nbalíčky co v sobě mají mapy\n\njak to dělat pomocí leafletu\n\ndo tipy na doma stadia mapy\n\n2 data co se mají na mapy zobrazit\n\n------------------------------------------------------------------------\n\n### geom_sf nebo geom_polygon\n\n------------------------------------------------------------------------\n\n## 3D\n\n\n::: {.cell}\n\n```{.r .cell-code}\nx <- c(3,5,7,9,8,2,1,1,1,4)\ny <- c(5,4,1,1,0,6,9,5,7,2)\nz <- c(2,1,2,0,2,1,0,4,2,4)\n\nlibrary(rgl)\nplot3d(x,y,z, type = \"s\", r = 0.2, col = \"lightgray\")\n```\n:::\n\n\n------------------------------------------------------------------------\n\n## Tipy navíc pro samostudium\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {
+      "include-after-body": [
+        "\n<script>\n  // htmlwidgets need to know to resize themselves when slides are shown/hidden.\n  // Fire the \"slideenter\" event (handled by htmlwidgets.js) when the current\n  // slide changes (different for each slide format).\n  (function () {\n    // dispatch for htmlwidgets\n    function fireSlideEnter() {\n      const event = window.document.createEvent(\"Event\");\n      event.initEvent(\"slideenter\", true, true);\n      window.document.dispatchEvent(event);\n    }\n\n    function fireSlideChanged(previousSlide, currentSlide) {\n      fireSlideEnter();\n\n      // dispatch for shiny\n      if (window.jQuery) {\n        if (previousSlide) {\n          window.jQuery(previousSlide).trigger(\"hidden\");\n        }\n        if (currentSlide) {\n          window.jQuery(currentSlide).trigger(\"shown\");\n        }\n      }\n    }\n\n    // hookup for slidy\n    if (window.w3c_slidy) {\n      window.w3c_slidy.add_observer(function (slide_num) {\n        // slide_num starts at position 1\n        fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);\n      });\n    }\n\n  })();\n</script>\n\n"
+      ]
+    },
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
