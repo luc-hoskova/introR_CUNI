@@ -2,9 +2,9 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Zpracovávání výzkumných dat pomocí jazyka R",
+    "title": "Processing Research Data Using R",
     "section": "",
-    "text": "Schopnost používat počítačový software či skriptovací jazyky pro potřebu analýzy dat patří v současné době k nutnému repertoáru znalostí vědeckých a akademických pracovníků. V rámci tohoto kurzu se naučíte zpracovávat svá výzkumná data pomocí open source jazyka R v prostředí programu RStudio.\n\n\n\n\n\n\nNoteodkaz na registraci\n\n\n\nNa kurz se přihlašuje skrz portál Centra pro celoživotní vzdělávání UK dostupném zde. Podrobný návod provádějící postupem registrace naleznete na Návod na přihlášení."
+    "text": "The ability to use computer software or scripting languages for data analysis is now an essential part of the skill set of scientific and academic staff. In this course, you will learn how to process your research data using the open-source R language in the RStudio environment."
   },
   {
     "objectID": "index.html#komu-je-kurz-určen",
@@ -37,9 +37,9 @@
   {
     "objectID": "sylabus.html",
     "href": "sylabus.html",
-    "title": "Sylabus ZS/26",
+    "title": "Syllabus",
     "section": "",
-    "text": "orientace v IDE RStudio\nprojekty a organizace skriptů\nnápověda\noperátory\nukládání do proměnných\ndatové typy v R"
+    "text": "getting familiar with the RStudio IDE\nprojects and script organisation\nhelp\noperators\nassigning values to variables\ndata types in R"
   },
   {
     "objectID": "sylabus.html#úvodní-hodina-15.09.2026",
@@ -114,9 +114,9 @@
   {
     "objectID": "vyukove_materialy.html",
     "href": "vyukove_materialy.html",
-    "title": "Materiály ZS/26",
+    "title": "Course Materials Autumn Semester 2026",
     "section": "",
-    "text": "V této sekci naleznou účastníci výukové a podpůrné materiály ke každé lekci - jak soubory potřebné pro práci během hodiny, tak shrnutí lekce a případná doporučení pro samostudium.\nMateriály budou zveřejněny vždy před lekcí (v případě výukových materiálů) či po jejím průběhu (shrutí a doporučení)."
+    "text": "In this section, participants will find teaching and supplementary materials for each lesson - both files needed for working during the class and lesson summaries, along with any recommendations for independent study.\nMaterials will be published before each class."
   },
   {
     "objectID": "index.html#o-kurzu",
@@ -502,5 +502,236 @@
     "title": "Materiály ZS/26",
     "section": "7. Pokročilá vizualizace dat (08.12.2026)",
     "text": "7. Pokročilá vizualizace dat (08.12.2026)\n\nPrezentace\nMateriály k hodině\n\nstažený a jasně uložený soubor:\n\nznalostJazyka.xlsx\nbutyrobetaine.txt"
+  },
+  {
+    "objectID": "index.html#about-the-course",
+    "href": "index.html#about-the-course",
+    "title": "Processing Research Data Using R",
+    "section": "",
+    "text": "The ability to use computer software or scripting languages for data analysis is now an essential part of the skill set of scientific and academic staff. In this course, you will learn how to process your research data using the open-source R language in the RStudio environment."
+  },
+  {
+    "objectID": "index.html#course-objectives",
+    "href": "index.html#course-objectives",
+    "title": "Processing Research Data Using R",
+    "section": "Course Objectives",
+    "text": "Course Objectives\nThe aim of the course is to equip participants with practical skills for working efficiently with data in R and RStudio, so that they can independently process, analyse, and present their research findings. They will learn how to organise projects systematically and prepare and transform data into a form suitable for visualisation and analysis. The course also develops the ability to critically select and use statistical and visualisation methods, interpret their outputs, and take into account the limitations of individual approaches. Graduates of the course will therefore be able to apply R in their own research practice, improve the quality of their analyses, and increase their transparency and credibility."
+  },
+  {
+    "objectID": "index.html#course-content",
+    "href": "index.html#course-content",
+    "title": "Processing Research Data Using R",
+    "section": "Course Content",
+    "text": "Course Content\nThe course is designed as a series of eleven lectures whose content builds progressively. The content is divided into three sections:\n\nintroduction to R and data preparation for subsequent analysis\ndata visualisation,\nstatistical analysis.\n\nAn overview of the content of individual lectures can be found in the course syllabus."
+  },
+  {
+    "objectID": "index.html#requirements-for-successfully-completing-the-course-and-obtaining-the-microcredential",
+    "href": "index.html#requirements-for-successfully-completing-the-course-and-obtaining-the-microcredential",
+    "title": "Processing Research Data Using R",
+    "section": "Requirements for Successfully Completing the Course and Obtaining the Microcredential",
+    "text": "Requirements for Successfully Completing the Course and Obtaining the Microcredential\nTo obtain the microcredential, participants must meet the following requirements:\n\nat least 80% attendance\nsubmission of ongoing homework assignments\ncompletion of a final project\n\nIn the event of illness or another unexpected situation resulting in a prolonged absence, an individual arrangement will be made to compensate for the missed teaching."
+  },
+  {
+    "objectID": "index.html#location-and-class-times",
+    "href": "index.html#location-and-class-times",
+    "title": "Processing Research Data Using R",
+    "section": "Location and Class Times",
+    "text": "Location and Class Times\nClasses will take place every other Tuesday during the autumn semester (mid-September to early February). The dates of individual classes are listed in the syllabus.\nClasses run from 09:00 to 12:00 (including breaks).\nTeaching is in person only and takes place at the Charles University Central Library.\nThe classroom has spare laptops available for exceptional loan during a class, if needed."
+  },
+  {
+    "objectID": "sylabus.html#introductory-session-15.09.2026",
+    "href": "sylabus.html#introductory-session-15.09.2026",
+    "title": "Syllabus",
+    "section": "",
+    "text": "getting familiar with the RStudio IDE\nprojects and script organisation\nhelp\noperators\nassigning values to variables\ndata types in R"
+  },
+  {
+    "objectID": "sylabus.html#data-structures-29.09.2026",
+    "href": "sylabus.html#data-structures-29.09.2026",
+    "title": "Syllabus",
+    "section": "2. Data Structures (29.09.2026)",
+    "text": "2. Data Structures (29.09.2026)\n\nintroduction to functions\ndata structures in R\nfactors\nworking with packages"
+  },
+  {
+    "objectID": "sylabus.html#indexing-13.10.2026",
+    "href": "sylabus.html#indexing-13.10.2026",
+    "title": "Syllabus",
+    "section": "3. Indexing (13.10.2026)",
+    "text": "3. Indexing (13.10.2026)\n\nindexing using base R\nindexing using dplyr\nvalues vs. structures"
+  },
+  {
+    "objectID": "sylabus.html#data-import-and-transformation-27.10.2026",
+    "href": "sylabus.html#data-import-and-transformation-27.10.2026",
+    "title": "Syllabus",
+    "section": "4. Data Import and Transformation (27.10.2026)",
+    "text": "4. Data Import and Transformation (27.10.2026)\n\nimporting data into R\ndata checking\npipes\nthe dplyr package"
+  },
+  {
+    "objectID": "sylabus.html#functions-10.11.2026",
+    "href": "sylabus.html#functions-10.11.2026",
+    "title": "Syllabus",
+    "section": "5. Functions (10.11.2026)",
+    "text": "5. Functions (10.11.2026)\n\nthe ifelse function\nloops\nvectorisation vs. iterative approach\nthe apply() function and the entire apply family of functions\nwriting your own function"
+  },
+  {
+    "objectID": "sylabus.html#introduction-to-data-visualisation-and-working-with-plots-in-r-24.11.2026",
+    "href": "sylabus.html#introduction-to-data-visualisation-and-working-with-plots-in-r-24.11.2026",
+    "title": "Syllabus",
+    "section": "6. Introduction to Data Visualisation and Working with Plots in R (24.11.2026)",
+    "text": "6. Introduction to Data Visualisation and Working with Plots in R (24.11.2026)\n\nthinking about the purpose of creating a plot\nscatter plots, line plots, and bar charts\nbasic visualisation in R\nintroduction to visualisation using the ggplot2 package"
+  },
+  {
+    "objectID": "sylabus.html#advanced-data-visualisation-08.12.2026",
+    "href": "sylabus.html#advanced-data-visualisation-08.12.2026",
+    "title": "Syllabus",
+    "section": "7. Advanced Data Visualisation (08.12.2026)",
+    "text": "7. Advanced Data Visualisation (08.12.2026)\n\nbox plots\ndensity plots\nviolin plots\nheat maps"
+  },
+  {
+    "objectID": "sylabus.html#maps-3d-and-interactive-plots-05.01.2026",
+    "href": "sylabus.html#maps-3d-and-interactive-plots-05.01.2026",
+    "title": "Syllabus",
+    "section": "8. Maps, 3D, and Interactive Plots (05.01.2026)",
+    "text": "8. Maps, 3D, and Interactive Plots (05.01.2026)\n\nspatial data in R\npoint maps\nchoropleth maps\n3D plots\ninteractive plots"
+  },
+  {
+    "objectID": "sylabus.html#data-types-and-descriptive-statistics-19.01.2027",
+    "href": "sylabus.html#data-types-and-descriptive-statistics-19.01.2027",
+    "title": "Syllabus",
+    "section": "9. Data Types and Descriptive Statistics (19.01.2027)",
+    "text": "9. Data Types and Descriptive Statistics (19.01.2027)\n\nqualitative vs. quantitative data\nnominal, ordinal, interval, ratio, discrete, and continuous data\nbasics of descriptive statistics\nmean, median, mode\nmeasures of variability"
+  },
+  {
+    "objectID": "sylabus.html#introduction-to-inferential-statistics-02.02.2027",
+    "href": "sylabus.html#introduction-to-inferential-statistics-02.02.2027",
+    "title": "Syllabus",
+    "section": "10. Introduction to Inferential Statistics (02.02.2027)",
+    "text": "10. Introduction to Inferential Statistics (02.02.2027)\n\npopulation and sample\nassessing data normality\nparametric tests\nt-tests"
+  },
+  {
+    "objectID": "sylabus.html#categorical-data-analysis-correlation-and-regression-16.02.2027",
+    "href": "sylabus.html#categorical-data-analysis-correlation-and-regression-16.02.2027",
+    "title": "Syllabus",
+    "section": "11. Categorical Data Analysis, Correlation, and Regression (16.02.2027)",
+    "text": "11. Categorical Data Analysis, Correlation, and Regression (16.02.2027)\n\ncontingency tables\nnon-parametric tests\nchi-square test\nPearson/Spearman correlation\nregression"
+  },
+  {
+    "objectID": "vyukove_materialy.html#basic-materials",
+    "href": "vyukove_materialy.html#basic-materials",
+    "title": "Course Materials Autumn Semester 2026",
+    "section": "Basic Materials",
+    "text": "Basic Materials\n\nwhere to download R\nwhere to download RStudio (Desktop)\ncheat sheet of keyboard shortcuts for symbols needed when working with R\noverview of functions used during the course"
+  },
+  {
+    "objectID": "vyukove_materialy.html#introductory-session-15.09.2026",
+    "href": "vyukove_materialy.html#introductory-session-15.09.2026",
+    "title": "Course Materials Autumn Semester 2026",
+    "section": "1. Introductory Session (15.09.2026)",
+    "text": "1. Introductory Session (15.09.2026)\n\nPresentation\nPreparation\n\nthe R and RStudio programs downloaded, installed, and working\n\nMaterials for completing the homework assignment: promenne.RData\nAdditional exercises\n\ninstructions\nsolutions"
+  },
+  {
+    "objectID": "syllabus.html",
+    "href": "syllabus.html",
+    "title": "Syllabus",
+    "section": "",
+    "text": "getting familiar with the RStudio IDE\nprojects and script organisation\nhelp\noperators\nassigning values to variables\ndata types in R"
+  },
+  {
+    "objectID": "syllabus.html#introductory-session-15.09.2026",
+    "href": "syllabus.html#introductory-session-15.09.2026",
+    "title": "Syllabus",
+    "section": "",
+    "text": "getting familiar with the RStudio IDE\nprojects and script organisation\nhelp\noperators\nassigning values to variables\ndata types in R"
+  },
+  {
+    "objectID": "syllabus.html#data-structures-29.09.2026",
+    "href": "syllabus.html#data-structures-29.09.2026",
+    "title": "Syllabus",
+    "section": "2. Data Structures (29.09.2026)",
+    "text": "2. Data Structures (29.09.2026)\n\nintroduction to functions\ndata structures in R\nfactors\nworking with packages"
+  },
+  {
+    "objectID": "syllabus.html#indexing-13.10.2026",
+    "href": "syllabus.html#indexing-13.10.2026",
+    "title": "Syllabus",
+    "section": "3. Indexing (13.10.2026)",
+    "text": "3. Indexing (13.10.2026)\n\nindexing using base R\nindexing using dplyr\nvalues vs. structures"
+  },
+  {
+    "objectID": "syllabus.html#data-import-and-transformation-27.10.2026",
+    "href": "syllabus.html#data-import-and-transformation-27.10.2026",
+    "title": "Syllabus",
+    "section": "4. Data Import and Transformation (27.10.2026)",
+    "text": "4. Data Import and Transformation (27.10.2026)\n\nimporting data into R\ndata checking\npipes\nthe dplyr package"
+  },
+  {
+    "objectID": "syllabus.html#functions-10.11.2026",
+    "href": "syllabus.html#functions-10.11.2026",
+    "title": "Syllabus",
+    "section": "5. Functions (10.11.2026)",
+    "text": "5. Functions (10.11.2026)\n\nthe ifelse function\nloops\nvectorisation vs. iterative approach\nthe apply() function and the entire apply family of functions\nwriting your own function"
+  },
+  {
+    "objectID": "syllabus.html#introduction-to-data-visualisation-and-working-with-plots-in-r-24.11.2026",
+    "href": "syllabus.html#introduction-to-data-visualisation-and-working-with-plots-in-r-24.11.2026",
+    "title": "Syllabus",
+    "section": "6. Introduction to Data Visualisation and Working with Plots in R (24.11.2026)",
+    "text": "6. Introduction to Data Visualisation and Working with Plots in R (24.11.2026)\n\nthinking about the purpose of creating a plot\nscatter plots, line plots, and bar charts\nbasic visualisation in R\nintroduction to visualisation using the ggplot2 package"
+  },
+  {
+    "objectID": "syllabus.html#advanced-data-visualisation-08.12.2026",
+    "href": "syllabus.html#advanced-data-visualisation-08.12.2026",
+    "title": "Syllabus",
+    "section": "7. Advanced Data Visualisation (08.12.2026)",
+    "text": "7. Advanced Data Visualisation (08.12.2026)\n\nbox plots\ndensity plots\nviolin plots\nheat maps"
+  },
+  {
+    "objectID": "syllabus.html#maps-3d-and-interactive-plots-05.01.2026",
+    "href": "syllabus.html#maps-3d-and-interactive-plots-05.01.2026",
+    "title": "Syllabus",
+    "section": "8. Maps, 3D, and Interactive Plots (05.01.2026)",
+    "text": "8. Maps, 3D, and Interactive Plots (05.01.2026)\n\nspatial data in R\npoint maps\nchoropleth maps\n3D plots\ninteractive plots"
+  },
+  {
+    "objectID": "syllabus.html#data-types-and-descriptive-statistics-19.01.2027",
+    "href": "syllabus.html#data-types-and-descriptive-statistics-19.01.2027",
+    "title": "Syllabus",
+    "section": "9. Data Types and Descriptive Statistics (19.01.2027)",
+    "text": "9. Data Types and Descriptive Statistics (19.01.2027)\n\nqualitative vs. quantitative data\nnominal, ordinal, interval, ratio, discrete, and continuous data\nbasics of descriptive statistics\nmean, median, mode\nmeasures of variability"
+  },
+  {
+    "objectID": "syllabus.html#introduction-to-inferential-statistics-02.02.2027",
+    "href": "syllabus.html#introduction-to-inferential-statistics-02.02.2027",
+    "title": "Syllabus",
+    "section": "10. Introduction to Inferential Statistics (02.02.2027)",
+    "text": "10. Introduction to Inferential Statistics (02.02.2027)\n\npopulation and sample\nassessing data normality\nparametric tests\nt-tests"
+  },
+  {
+    "objectID": "syllabus.html#categorical-data-analysis-correlation-and-regression-16.02.2027",
+    "href": "syllabus.html#categorical-data-analysis-correlation-and-regression-16.02.2027",
+    "title": "Syllabus",
+    "section": "11. Categorical Data Analysis, Correlation, and Regression (16.02.2027)",
+    "text": "11. Categorical Data Analysis, Correlation, and Regression (16.02.2027)\n\ncontingency tables\nnon-parametric tests\nchi-square test\nPearson/Spearman correlation\nregression"
+  },
+  {
+    "objectID": "teachingMaterials.html",
+    "href": "teachingMaterials.html",
+    "title": "Course Materials",
+    "section": "",
+    "text": "In this section, participants will find teaching and supplementary materials for each lesson - both files needed for working during the class and lesson summaries, along with any recommendations for independent study.\nMaterials will be published before each class."
+  },
+  {
+    "objectID": "teachingMaterials.html#basic-materials",
+    "href": "teachingMaterials.html#basic-materials",
+    "title": "Course Materials",
+    "section": "Basic Materials",
+    "text": "Basic Materials\n\nwhere to download R\nwhere to download RStudio (Desktop)\ncheat sheet of keyboard shortcuts for symbols needed when working with R\noverview of functions used during the course"
+  },
+  {
+    "objectID": "teachingMaterials.html#introductory-session-15.09.2026",
+    "href": "teachingMaterials.html#introductory-session-15.09.2026",
+    "title": "Course Materials",
+    "section": "1. Introductory Session (15.09.2026)",
+    "text": "1. Introductory Session (15.09.2026)\n\nPresentation\nPreparation\n\nthe R and RStudio programs downloaded, installed, and working\n\nMaterials for completing the homework assignment: promenne.RData\nAdditional exercises\n\ninstructions\nsolutions"
   }
 ]
