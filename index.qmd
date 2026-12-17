@@ -1,96 +1,41 @@
 ---
-title: "Zpracovávání výzkumných dat pomocí jazyka R"
+title: "Processing Research Data Using R"
 ---
 
-## O kurzu
+## About the Course
 
-Schopnost používat počítačový software či skriptovací jazyky pro potřebu analýzy dat patří v současné době k nutnému repertoáru znalostí vědeckých a akademických pracovníků. V rámci tohoto kurzu se naučíte zpracovávat svá výzkumná data pomocí open source jazyka R v prostředí programu RStudio.
+The ability to use computer software or scripting languages for data analysis is now an essential part of the skill set of scientific and academic staff. In this course, you will learn how to process your research data using the open-source R language in the RStudio environment.
 
-::: callout-note
-## odkaz na registraci
+## Course Objectives
 
-Na kurz se přihlašuje skrz portál Centra pro celoživotní vzdělávání UK dostupném [**zde**](https://celozivotni.cuni.cz/vyhledavac-programu?program=13453)**. Podrobný návod provádějící postupem registrace naleznete na** [Návod na přihlášení]**.**
-:::
+The aim of the course is to equip participants with practical skills for working efficiently with data in R and RStudio, so that they can independently process, analyse, and present their research findings. They will learn how to organise projects systematically and prepare and transform data into a form suitable for visualisation and analysis. The course also develops the ability to critically select and use statistical and visualisation methods, interpret their outputs, and take into account the limitations of individual approaches. Graduates of the course will therefore be able to apply R in their own research practice, improve the quality of their analyses, and increase their transparency and credibility.
 
-## Cíl kurzu 
+## Course Content
 
-Cílem kurzu je vybavit účastníky praktickými dovednostmi pro efektivní práci s daty v prostředí R a RStudia tak, aby dokázali samostatně zpracovávat, analyzovat a prezentovat výsledky svých výzkumů. Naučí se systematicky organizovat projekty, připravit a transformovat data do podoby vhodné pro vizualizaci a analýzu. Součástí je i rozvoj schopnosti kriticky vybírat a používat statistické a vizualizační metody, interpretovat jejich výstupy a zohledňovat limity jednotlivých postupů. Absolventi kurzu tak budou schopni aplikovat R ve vlastní výzkumné praxi, posílit kvalitu svých analýz a zvýšit jejich transparentnost i důvěryhodnost. 
+The course is designed as a series of eleven lectures whose content builds progressively. The content is divided into three sections:
 
-## Náplň lekcí
+-   **introduction to R and data preparation for subsequent analysis**
+-   **data visualisation,**
+-   **statistical analysis**.
 
-Kurz je koncipován jako série jedenácti obsahově na sebe navazujících přednášek. Obsah je rozdělen na tři sekce:
+An overview of the content of individual lectures can be found in the course [syllabus](https://luc-hoskova.github.io/introR_CUNI/sylabus.html).
 
--   **úvod do R a příprava dat pro následující analýzu**
--   **vizualizace dat,**
--   **statistická analýza**.
+## Requirements for Successfully Completing the Course and Obtaining the Microcredential
 
-Přehled náplně jednotlivých lekcí se nachází v [sylabu](https://luc-hoskova.github.io/introR_CUNI/sylabus.html) kurzu.
+To obtain the microcredential, participants must meet the following requirements:
 
-## Komu je kurz určen?
+1.  at least 80% attendance
+2.  submission of ongoing homework assignments
+3.  completion of a final project
 
-Teto kurz je cílen především na osoby, které se věnují analýze výzkumných dat. Může se jednat jak o akademiky a jiné výzkumníky a výzkumnice, ale také o vědeckou podporu; osoby, které pomáhají těmto osobám pracovat s jejich daty (například data stewardi).
+In the event of illness or another unexpected situation resulting in a prolonged absence, an individual arrangement will be made to compensate for the missed teaching.
 
-Určen je převážně pro osoby, které jsou již aktivně součástí pracovního procesu, a nemohou si tak dovolit docházet každý týden na kratší lekce uprostřed dne.
+## Location and Class Times
 
-## Podmínky pro úspěšné dokončení kurzu a získání mikrocertifikátu
+Classes will take place **every other Tuesday** during the autumn semester (**mid-September to early February**). The dates of individual classes are listed in the [syllabus](https://luc-hoskova.github.io/introR_CUNI/sylabus.html).
 
-Pro získání mikrocertifikátu je potřeba splnit následující podmínky:
+Classes run from **09:00 to 12:00** (including breaks).
 
-1.  alespoň 80% docházka
-2.  odevzdané průběžné domácí úkoly
-3.  vypracování závěrečného projektu
+Teaching is **in person only** and takes place at the **Charles University Central Library**.
 
-V případě nemoci či jiné neočekávané situace, která by způsobila dlouhodobou nepřítomnost, bude zajištěna individuální náhrada výuky.
-
-## Místo a čas výuky
-
-### Letní semestr 2027
-Výuka bude probíhat **každou druhou středu** v měsící v průběhu letního semestru (**konec ledna až půlka června**). Termíny jednotlivých lekcí jsou vypsány v [sylabu](https://luc-hoskova.github.io/introR_CUNI/sylabus_ls.html).
-
-Čas výuky je **09:00-12:00** (včetně přestávek).
-
-### Zimní semestr 2026
-Výuka bude probíhat **každé druhé úterý** v měsící v průběhu podzimního semestru (**půlka září až začátek února**). Termíny jednotlivých lekcí jsou vypsány v [sylabu](https://luc-hoskova.github.io/introR_CUNI/sylabus.html).
-
-Čas výuky je **09:00-12:00** (včetně přestávek).
-
-Výuka je **pouze v prezenční formě** a odehrává se v prostorách **Ústřední Knihovny UK**.
-
-::: callout-note
-## Ústřední knihovna se nachází v druhém patře Hotelu Krystal.
-:::
-
-> učebna 216\
-> José Martího 407\
-> Ústřední Knihovna UK\
-> Praha
-
-Učebna má k dispozici náhradní notebooky v případě potřeby výjimečného zapůjčení během lekce.
-
-## Návod na přihlášení
-
-**1)** Na [stránce kurzu](https://celozivotni.cuni.cz/vyhledavac-programu?program=12878) vyberte „Podrobné informace a přihláška“.
-
-![](img_prihlaseni/uvod.png){width="423"}
-
-**2)** Sjeďte dolů po stránce "[Detail programu s mikrocertifikátem](https://is.cuni.cz/studium/prijimacky/index.php?do=detail_kurz_mc&cid=12878)" a po přečtení informací o kurzu klikněte na „podat přihlášku“.
-
-![](img_prihlaseni/podat_prihlasku.png)
-
-**3)** Přihlašte se do systému. Pokud jste zaměstnanci či studenti UK, použijte přihlašovací systém CAS. Jinak je třeba, abyste si zaregistrovali e-mail a až poté se přihlásili.
-
-![](img_prihlaseni/prihlaseni.png){width="605"}
-
-**4)** Po přihlášení se Vám zobrazí stránka Přijímací řízení“. Klikněte na „Založení nové přihlášky“.
-
-![](img_prihlaseni/zalozeni_nove_prihlasky.png){width="414"}
-
-**5)** V seznamu fakult vyberte Ústřední knihovnu.
-
-![](img_prihlaseni/ustredni_knihovna.png){width="412"}
-
-**6)** Vyberte kurz.
-
-![](img_prihlaseni/kurz_zalozit.png){width="413"}
-
-**7)** Vyplňte a odešlete přihlášku.
+The classroom has spare laptops available for exceptional loan during a class, if needed.
