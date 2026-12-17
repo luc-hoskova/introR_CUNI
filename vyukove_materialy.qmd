@@ -1,0 +1,105 @@
+---
+title: "Materiály ZS/26"
+include-in-header:
+  - password-header.html
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+V této sekci naleznou účastníci výukové a podpůrné materiály ke každé
+lekci - jak soubory potřebné pro práci během hodiny, tak shrnutí lekce a
+případná doporučení pro samostudium.
+
+Materiály budou zveřejněny vždy před lekcí (v případě výukových
+materiálů) či po jejím průběhu (shrutí a doporučení).
+
+## Základní materiály
+
+- kde [stáhnout R](https://cloud.r-project.org/)
+- kde [stáhnout RStudio
+  (Desktop)](https://docs.posit.co/ide/user/#rstudio-ide-oss-downloads)
+- [tahák](https://luc-hoskova.github.io/introR_CUNI/materialy/tahak_klavesy.pdf)
+  klávesových zkratek symbolů potřebných pro práci s R
+- [přehled
+  funkcí](https://luc-hoskova.github.io/introR_CUNI/materialy/prehledFunkci.R)
+  použitých během kurzu
+
+## 1. Úvodní hodina (15.09.2026)
+
+- [Prezentace](https://luc-hoskova.github.io/introR_CUNI/materialy/01_uvod/01_prezentace/01_prezentace.html#/title-slide)
+- Příprava
+  - stažené, nainstalované a funkční programy
+    [R](https://cloud.r-project.org/) a
+    [RStudio](https://docs.posit.co/ide/user/#rstudio-ide-oss-downloads)
+- Materiály k vypracování domácího úkolu:
+  [promenne.RData](https://luc-hoskova.github.io/introR_CUNI/materialy/01_uvod/promenne.RData)
+- Cvičení navíc
+  - [zadání](https://luc-hoskova.github.io/introR_CUNI/materialy/01_uvod/01cviceniNavicZadani.R)
+  - [řešení](https://luc-hoskova.github.io/introR_CUNI/materialy/01_uvod/01cviceniNavicReseni.R)
+
+## 2. Datové struktury (29.09.2026)
+
+- [Prezentace](https://luc-hoskova.github.io/introR_CUNI/materialy/02_struktury/02_prezentace/02_prezentace.html#/title-slide)
+  - [kód](https://luc-hoskova.github.io/introR_CUNI/materialy/02_struktury/02_poznamky.R)
+    průběžných a samostatných cvičení
+- Cvičení navíc
+  - [zadání](https://luc-hoskova.github.io/introR_CUNI/materialy/02_struktury/02cviceniNavicZadani.R)
+  - [řešení](https://luc-hoskova.github.io/introR_CUNI/materialy/02_struktury/02cviceniNavicReseni.R)
+
+## 3. Indexace (13.10.2026)
+
+- [Prezentace](https://luc-hoskova.github.io/introR_CUNI/materialy/03_indexace/03_prezentace/03_prezentace.html#/title-slide)
+  - [kód](https://luc-hoskova.github.io/introR_CUNI/materialy/03_indexace/03_poznamky.R)
+    průběžných a samostatných cvičení
+- Materiály k hodině
+  - stažený a jasně uložený soubor
+    [bikes.RData](https://luc-hoskova.github.io/introR_CUNI/materialy/03_indexace/03_prezentace/bikes.RData)
+- Cvičení navíc
+  - [zadání](https://luc-hoskova.github.io/introR_CUNI/materialy/03_indexace/03_cviceninavic.R)
+  - [řešení](https://luc-hoskova.github.io/introR_CUNI/materialy/03_indexace/03_cviceninavic-reseni.R)
+
+## 4. Načítání a transformace dat (27.10.2026)
+
+- [Prezentace](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04_prezentace/04_prezentace.html#/title-slide)
+  - [kód](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04_poznamky.R) průběžných a samostatných cvičení
+- Materiály k hodině
+  - stažené a jasně uložené soubory:
+    - [intro_data.txt](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04_prezentace/intro_data.txt)
+    - [intro_data.csv](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04_prezentace/intro_data.csv)
+    - [intro_data.xlsx](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04_prezentace/intro_data.xlsx)
+    - [decZkouska.txt](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04_prezentace/decZkouska.txt)
+    - [samostatneCviceniData.txt](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04_prezentace/samostatneCviceniData.txt)
+    - [bydliste.txt](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04_prezentace/bydliste.txt)
+    - [census.csv](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04_prezentace/census.csv)
+- Materiály pro domácí úkol
+  - [typBydleni.csv](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04_prezentace/typBydleni.csv)
+- Cvičení navíc
+  - [zadání](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04cviceniNavicZadani.txt)
+  - [řešení](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04cviceniNavicReseni.txt)
+  - [postup](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/04cviceniNavicPostup.R)
+  - [data](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/dojizdeniSkola.csv)
+  - [popisky dat](https://luc-hoskova.github.io/introR_CUNI/materialy/04_transformace/dojizdeniSkolaPopis.json)
+  
+## 5. Funkce (10.11.2026)
+
+- [Prezentace](https://luc-hoskova.github.io/introR_CUNI/materialy/05_funkce/05_prezentace/05_prezentace.html#/title-slide)
+  - [kód](https://luc-hoskova.github.io/introR_CUNI/materialy/05_funkce/05_poznamky.R) průběžných a samostatných cvičení
+- Cvičení navíc
+  - [zadání](https://luc-hoskova.github.io/introR_CUNI/materialy/05_funkce/05_cviceniNavic.R)
+  - [řešení](https://luc-hoskova.github.io/introR_CUNI/materialy/05_funkce/05_cviceniNavicReseni.R)
+
+## 6. Základy vizualizace dat a práce s grafy v R (24.11.2026)
+
+- [Prezentace](https://luc-hoskova.github.io/introR_CUNI/materialy/06_vizualizace_uvod/06_prezentace/06_prezentace.html)
+  - [kód](https://luc-hoskova.github.io/introR_CUNI/materialy/06_vizualizace_uvod/06_prubezne kody.R) průběžných a samostatných cvičení
+- Materiály k hodině
+  - stažený a jasně uložený soubor:
+    - [newborns.txt](https://luc-hoskova.github.io/introR_CUNI/materialy/06_vizualizace_uvod/06_prezentace/newborns.txt)
+    
+## 7. Pokročilá vizualizace dat (08.12.2026)
+- [Prezentace](https://luc-hoskova.github.io/introR_CUNI/materialy/07_vizualizace_pokrocile/07_prezentace/07_prezentace.html)
+- Materiály k hodině
+  - stažený a jasně uložený soubor:
+    - [znalostJazyka.xlsx](https://luc-hoskova.github.io/introR_CUNI/materialy/07_vizualizace_pokrocile/07_prezentace/znalostJazyka.xlsx)
+    - [butyrobetaine.txt](https://luc-hoskova.github.io/introR_CUNI/materialy/07_vizualizace_pokrocile/07_prezentace/butyrobetaine.txt)

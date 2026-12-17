@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Processing Research Data Using R – Zpracovávání dat v R</title>
+<title>Zpracovávání výzkumných dat pomocí jazyka R – Zpracovávání dat v R</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -41,7 +41,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-1fc362e615fc51bde74f2cf309c74414.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-261f789220898115d1f0b2d66d52cc9d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-faa6a4e2aabe4245d88ebe29e1d6b5f8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -99,18 +99,18 @@ ul.task-list li input[type="checkbox"] {
 </i> 
 <span class="menu-text">Sylabus ZS/26</span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="./sylabus_ls.qmd"> 
-<span class="menu-text"></span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="./sylabus_ls.html"> 
+<span class="menu-text">Sylabus LS/27</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./vyukove_materialy.html"> <i class="bi bi-book" role="img" aria-label="ikona učebnice">
 </i> 
 <span class="menu-text">Materiály ZS/26</span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="./vyukove_materialy_ls.qmd"> 
-<span class="menu-text"></span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="./vyukove_materialy_ls.html"> 
+<span class="menu-text">Materiály LS/27</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -144,11 +144,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Na stránce</h2>
    
   <ul>
-  <li><a href="#about-the-course" id="toc-about-the-course" class="nav-link active" data-scroll-target="#about-the-course">About the Course</a></li>
-  <li><a href="#course-objectives" id="toc-course-objectives" class="nav-link" data-scroll-target="#course-objectives">Course Objectives</a></li>
-  <li><a href="#course-content" id="toc-course-content" class="nav-link" data-scroll-target="#course-content">Course Content</a></li>
-  <li><a href="#requirements-for-successfully-completing-the-course-and-obtaining-the-microcredential" id="toc-requirements-for-successfully-completing-the-course-and-obtaining-the-microcredential" class="nav-link" data-scroll-target="#requirements-for-successfully-completing-the-course-and-obtaining-the-microcredential">Requirements for Successfully Completing the Course and Obtaining the Microcredential</a></li>
-  <li><a href="#location-and-class-times" id="toc-location-and-class-times" class="nav-link" data-scroll-target="#location-and-class-times">Location and Class Times</a></li>
+  <li><a href="#o-kurzu" id="toc-o-kurzu" class="nav-link active" data-scroll-target="#o-kurzu">O kurzu</a></li>
+  <li><a href="#cíl-kurzu" id="toc-cíl-kurzu" class="nav-link" data-scroll-target="#cíl-kurzu">Cíl kurzu&nbsp;</a></li>
+  <li><a href="#náplň-lekcí" id="toc-náplň-lekcí" class="nav-link" data-scroll-target="#náplň-lekcí">Náplň lekcí</a></li>
+  <li><a href="#komu-je-kurz-určen" id="toc-komu-je-kurz-určen" class="nav-link" data-scroll-target="#komu-je-kurz-určen">Komu je kurz určen?</a></li>
+  <li><a href="#podmínky-pro-úspěšné-dokončení-kurzu-a-získání-mikrocertifikátu" id="toc-podmínky-pro-úspěšné-dokončení-kurzu-a-získání-mikrocertifikátu" class="nav-link" data-scroll-target="#podmínky-pro-úspěšné-dokončení-kurzu-a-získání-mikrocertifikátu">Podmínky pro úspěšné dokončení kurzu a získání mikrocertifikátu</a></li>
+  <li><a href="#místo-a-čas-výuky" id="toc-místo-a-čas-výuky" class="nav-link" data-scroll-target="#místo-a-čas-výuky">Místo a čas výuky</a>
+  <ul class="collapse">
+  <li><a href="#letní-semestr-2027" id="toc-letní-semestr-2027" class="nav-link" data-scroll-target="#letní-semestr-2027">Letní semestr 2027</a></li>
+  <li><a href="#zimní-semestr-2026" id="toc-zimní-semestr-2026" class="nav-link" data-scroll-target="#zimní-semestr-2026">Zimní semestr 2026</a></li>
+  </ul></li>
+  <li><a href="#návod-na-přihlášení" id="toc-návod-na-přihlášení" class="nav-link" data-scroll-target="#návod-na-přihlášení">Návod na přihlášení</a></li>
   </ul>
 </nav>
     </div>
@@ -157,7 +163,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Processing Research Data Using R</h1>
+<h1 class="title">Zpracovávání výzkumných dat pomocí jazyka R</h1>
 </div>
 
 
@@ -174,40 +180,101 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="about-the-course" class="level2">
-<h2 class="anchored" data-anchor-id="about-the-course">About the Course</h2>
-<p>The ability to use computer software or scripting languages for data analysis is now an essential part of the skill set of scientific and academic staff. In this course, you will learn how to process your research data using the open-source R language in the RStudio environment.</p>
+<section id="o-kurzu" class="level2">
+<h2 class="anchored" data-anchor-id="o-kurzu">O kurzu</h2>
+<p>Schopnost používat počítačový software či skriptovací jazyky pro potřebu analýzy dat patří v současné době k nutnému repertoáru znalostí vědeckých a akademických pracovníků. V rámci tohoto kurzu se naučíte zpracovávat svá výzkumná data pomocí open source jazyka R v prostředí programu RStudio.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>odkaz na registraci
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Na kurz se přihlašuje skrz portál Centra pro celoživotní vzdělávání UK dostupném <a href="https://celozivotni.cuni.cz/vyhledavac-programu?program=13453"><strong>zde</strong></a><strong>. Podrobný návod provádějící postupem registrace naleznete na</strong> <a href="#návod-na-přihlášení">Návod na přihlášení</a><strong>.</strong></p>
+</div>
+</div>
 </section>
-<section id="course-objectives" class="level2">
-<h2 class="anchored" data-anchor-id="course-objectives">Course Objectives</h2>
-<p>The aim of the course is to equip participants with practical skills for working efficiently with data in R and RStudio, so that they can independently process, analyse, and present their research findings. They will learn how to organise projects systematically and prepare and transform data into a form suitable for visualisation and analysis. The course also develops the ability to critically select and use statistical and visualisation methods, interpret their outputs, and take into account the limitations of individual approaches. Graduates of the course will therefore be able to apply R in their own research practice, improve the quality of their analyses, and increase their transparency and credibility.</p>
+<section id="cíl-kurzu" class="level2">
+<h2 class="anchored" data-anchor-id="cíl-kurzu">Cíl kurzu&nbsp;</h2>
+<p>Cílem kurzu je vybavit účastníky praktickými dovednostmi pro efektivní práci s daty v prostředí R a RStudia tak, aby dokázali samostatně zpracovávat, analyzovat a prezentovat výsledky svých výzkumů. Naučí se systematicky organizovat projekty, připravit a transformovat data do podoby vhodné pro vizualizaci a analýzu. Součástí je i rozvoj schopnosti kriticky vybírat a používat statistické a vizualizační metody, interpretovat jejich výstupy a zohledňovat limity jednotlivých postupů. Absolventi kurzu tak budou schopni aplikovat R ve vlastní výzkumné praxi, posílit kvalitu svých analýz a zvýšit jejich transparentnost i důvěryhodnost.&nbsp;</p>
 </section>
-<section id="course-content" class="level2">
-<h2 class="anchored" data-anchor-id="course-content">Course Content</h2>
-<p>The course is designed as a series of eleven lectures whose content builds progressively. The content is divided into three sections:</p>
+<section id="náplň-lekcí" class="level2">
+<h2 class="anchored" data-anchor-id="náplň-lekcí">Náplň lekcí</h2>
+<p>Kurz je koncipován jako série jedenácti obsahově na sebe navazujících přednášek. Obsah je rozdělen na tři sekce:</p>
 <ul>
-<li><strong>introduction to R and data preparation for subsequent analysis</strong></li>
-<li><strong>data visualisation,</strong></li>
-<li><strong>statistical analysis</strong>.</li>
+<li><strong>úvod do R a příprava dat pro následující analýzu</strong></li>
+<li><strong>vizualizace dat,</strong></li>
+<li><strong>statistická analýza</strong>.</li>
 </ul>
-<p>An overview of the content of individual lectures can be found in the course <a href="https://luc-hoskova.github.io/introR_CUNI/sylabus.html">syllabus</a>.</p>
+<p>Přehled náplně jednotlivých lekcí se nachází v <a href="https://luc-hoskova.github.io/introR_CUNI/sylabus.html">sylabu</a> kurzu.</p>
 </section>
-<section id="requirements-for-successfully-completing-the-course-and-obtaining-the-microcredential" class="level2">
-<h2 class="anchored" data-anchor-id="requirements-for-successfully-completing-the-course-and-obtaining-the-microcredential">Requirements for Successfully Completing the Course and Obtaining the Microcredential</h2>
-<p>To obtain the microcredential, participants must meet the following requirements:</p>
+<section id="komu-je-kurz-určen" class="level2">
+<h2 class="anchored" data-anchor-id="komu-je-kurz-určen">Komu je kurz určen?</h2>
+<p>Teto kurz je cílen především na osoby, které se věnují analýze výzkumných dat. Může se jednat jak o akademiky a jiné výzkumníky a výzkumnice, ale také o vědeckou podporu; osoby, které pomáhají těmto osobám pracovat s jejich daty (například data stewardi).</p>
+<p>Určen je převážně pro osoby, které jsou již aktivně součástí pracovního procesu, a nemohou si tak dovolit docházet každý týden na kratší lekce uprostřed dne.</p>
+</section>
+<section id="podmínky-pro-úspěšné-dokončení-kurzu-a-získání-mikrocertifikátu" class="level2">
+<h2 class="anchored" data-anchor-id="podmínky-pro-úspěšné-dokončení-kurzu-a-získání-mikrocertifikátu">Podmínky pro úspěšné dokončení kurzu a získání mikrocertifikátu</h2>
+<p>Pro získání mikrocertifikátu je potřeba splnit následující podmínky:</p>
 <ol type="1">
-<li>at least 80% attendance</li>
-<li>submission of ongoing homework assignments</li>
-<li>completion of a final project</li>
+<li>alespoň 80% docházka</li>
+<li>odevzdané průběžné domácí úkoly</li>
+<li>vypracování závěrečného projektu</li>
 </ol>
-<p>In the event of illness or another unexpected situation resulting in a prolonged absence, an individual arrangement will be made to compensate for the missed teaching.</p>
+<p>V případě nemoci či jiné neočekávané situace, která by způsobila dlouhodobou nepřítomnost, bude zajištěna individuální náhrada výuky.</p>
 </section>
-<section id="location-and-class-times" class="level2">
-<h2 class="anchored" data-anchor-id="location-and-class-times">Location and Class Times</h2>
-<p>Classes will take place <strong>every other Tuesday</strong> during the autumn semester (<strong>mid-September to early February</strong>). The dates of individual classes are listed in the <a href="https://luc-hoskova.github.io/introR_CUNI/sylabus.html">syllabus</a>.</p>
-<p>Classes run from <strong>09:00 to 12:00</strong> (including breaks).</p>
-<p>Teaching is <strong>in person only</strong> and takes place at the <strong>Charles University Central Library</strong>.</p>
-<p>The classroom has spare laptops available for exceptional loan during a class, if needed.</p>
+<section id="místo-a-čas-výuky" class="level2">
+<h2 class="anchored" data-anchor-id="místo-a-čas-výuky">Místo a čas výuky</h2>
+<section id="letní-semestr-2027" class="level3">
+<h3 class="anchored" data-anchor-id="letní-semestr-2027">Letní semestr 2027</h3>
+<p>Výuka bude probíhat <strong>každou druhou středu</strong> v měsící v průběhu letního semestru (<strong>konec ledna až půlka června</strong>). Termíny jednotlivých lekcí jsou vypsány v <a href="https://luc-hoskova.github.io/introR_CUNI/sylabus_ls.html">sylabu</a>.</p>
+<p>Čas výuky je <strong>09:00-12:00</strong> (včetně přestávek).</p>
+</section>
+<section id="zimní-semestr-2026" class="level3">
+<h3 class="anchored" data-anchor-id="zimní-semestr-2026">Zimní semestr 2026</h3>
+<p>Výuka bude probíhat <strong>každé druhé úterý</strong> v měsící v průběhu podzimního semestru (<strong>půlka září až začátek února</strong>). Termíny jednotlivých lekcí jsou vypsány v <a href="https://luc-hoskova.github.io/introR_CUNI/sylabus.html">sylabu</a>.</p>
+<p>Čas výuky je <strong>09:00-12:00</strong> (včetně přestávek).</p>
+<p>Výuka je <strong>pouze v prezenční formě</strong> a odehrává se v prostorách <strong>Ústřední Knihovny UK</strong>.</p>
+<div class="callout callout-style-default callout-note callout-empty-content callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Ústřední knihovna se nachází v druhém patře Hotelu Krystal.
+</div>
+</div>
+<div class="callout-body-container callout-body">
+
+</div>
+</div>
+<blockquote class="blockquote">
+<p>učebna 216<br>
+José Martího 407<br>
+Ústřední Knihovna UK<br>
+Praha</p>
+</blockquote>
+<p>Učebna má k dispozici náhradní notebooky v případě potřeby výjimečného zapůjčení během lekce.</p>
+</section>
+</section>
+<section id="návod-na-přihlášení" class="level2">
+<h2 class="anchored" data-anchor-id="návod-na-přihlášení">Návod na přihlášení</h2>
+<p><strong>1)</strong> Na <a href="https://celozivotni.cuni.cz/vyhledavac-programu?program=12878">stránce kurzu</a> vyberte „Podrobné informace a přihláška“.</p>
+<p><img src="img_prihlaseni/uvod.png" class="img-fluid" width="423"></p>
+<p><strong>2)</strong> Sjeďte dolů po stránce “<a href="https://is.cuni.cz/studium/prijimacky/index.php?do=detail_kurz_mc&amp;cid=12878">Detail programu s mikrocertifikátem</a>” a po přečtení informací o kurzu klikněte na „podat přihlášku“.</p>
+<p><img src="img_prihlaseni/podat_prihlasku.png" class="img-fluid"></p>
+<p><strong>3)</strong> Přihlašte se do systému. Pokud jste zaměstnanci či studenti UK, použijte přihlašovací systém CAS. Jinak je třeba, abyste si zaregistrovali e-mail a až poté se přihlásili.</p>
+<p><img src="img_prihlaseni/prihlaseni.png" class="img-fluid" width="605"></p>
+<p><strong>4)</strong> Po přihlášení se Vám zobrazí stránka Přijímací řízení“. Klikněte na „Založení nové přihlášky“.</p>
+<p><img src="img_prihlaseni/zalozeni_nove_prihlasky.png" class="img-fluid" width="414"></p>
+<p><strong>5)</strong> V seznamu fakult vyberte Ústřední knihovnu.</p>
+<p><img src="img_prihlaseni/ustredni_knihovna.png" class="img-fluid" width="412"></p>
+<p><strong>6)</strong> Vyberte kurz.</p>
+<p><img src="img_prihlaseni/kurz_zalozit.png" class="img-fluid" width="413"></p>
+<p><strong>7)</strong> Vyplňte a odešlete přihlášku.</p>
 
 
 </section>

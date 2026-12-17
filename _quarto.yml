@@ -7,23 +7,25 @@ website:
   navbar:
     pinned: true
     left:
-      - href: syllabus.qmd
+      - href: sylabus.qmd
         icon: calendar-event
-        aria-label: calendar icon
-      - href: teachingMaterials.qmd
+        aria-label: ikona kalendáře
+      - href: sylabus_ls.qmd
+      - href: vyukove_materialy.qmd
         icon: book
-        aria-label: textbook icon
+        aria-label: ikona učebnice
+      - href: vyukove_materialy_ls.qmd
     right:
       - href: https://forms.office.com/e/c5CYh4LfQS
         text: Zpětná vazba
       - href: mailto:lucie.hoskova@ruk.cuni.cz
-        text: Contact
+        text: Kontakt
         icon: envelope-at
-        aria-label: envelope with at symbol icon
+        aria-label: ikona dopisní obálky s email symbolem zavináče
       - href: https://bookings.cloud.microsoft/book/KonzultaceR@cunicz.onmicrosoft.com/?ismsaljsauthenabled
-        text: R consultations
+        text: Konzultace R
         icon: people
-        aria-label: two persons icon
+        aria-label: ikona dvou osob
   page-footer: 
     left: 
       - href: https://www.quarto.org/
