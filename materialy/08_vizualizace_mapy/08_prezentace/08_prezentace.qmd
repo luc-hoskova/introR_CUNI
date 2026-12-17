@@ -64,6 +64,8 @@ do tipy na doma stadia mapy
 
 ### geom_sf nebo geom_polygon
 
+jaký je roudíl
+
 ------------------------------------------------------------------------
 
 ## 3D
